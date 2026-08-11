@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - SouvenirKu</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+    
+    /* Fix tap highlight and focus flash */
+    a, button, .nav-link, .nav-item, nav * {
+        -webkit-tap-highlight-color: transparent !important;
+        outline: none !important;
+    }
+    a:focus, button:focus, .nav-link:focus, .nav-item:focus {
+        outline: none !important;
+        box-shadow: none !important;
+    }
+</style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans relative">
+
+    <!-- Navbar dengan Efek Mouse-Following -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="bg-blue-600 text-white p-2 rounded-lg text-xl font-bold">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <span class="text-2xl font-extrabold text-blue-900 tracking-tight">Souvenir<span class="text-blue-600">Ku</span></span>
+                </div>
+                <!-- Navbar Desktop dengan Nav Background Mengikuti Cursor -->
+                <div id="desktop-menu" class="hidden md:flex items-center space-x-2 font-medium relative p-1.5 bg-gray-100 rounded-xl">
+                    <div id="nav-indicator" class="absolute top-1.5 bottom-1.5 bg-white rounded-lg shadow-sm transition-all duration-300 ease-out pointer-events-none"></div>
+
+                    <a href="index.html" class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Beranda</a>
+                    <a href="tentang.html" class="nav-item relative z-10 px-4 py-2 text-blue-600 font-bold transition">Tentang</a>
+                    <a href="produk.html" class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Produk</a>
+                    <a href="blog.html" class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Blog</a>
+                    <a href="pesan.html" class="relative z-10 bg-blue-600 text-white px-5 py-2.5 rounded-lg hover:bg-blue-700 transition shadow-sm ml-2">Kirimkan Pesan</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="menu-btn" class="text-gray-700 focus:outline-none text-2xl">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-4 pt-2 pb-4 space-y-2">
+            <a href="index.html" class="block py-2 text-gray-600">Beranda</a>
+            <a href="tentang.html" class="block py-2 text-blue-600 font-medium">Tentang</a>
+            <a href="produk.html" class="block py-2 text-gray-600">Produk</a>
+            <a href="blog.html" class="block py-2 text-gray-600">Blog</a>
+            <a href="pesan.html" class="block py-2 text-blue-600 font-bold">Pesan Sekarang</a>
+        </div>
+    </nav>
+
+    <!-- Header Tentang Kami -->
+    <header class="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-16 px-4 text-center">
+        <div class="max-w-4xl mx-auto space-y-4">
+            <span class="bg-blue-800 text-blue-200 text-xs font-semibold px-3 py-1.5 rounded-full uppercase tracking-wider border border-blue-600">Profil Perusahaan</span>
+            <h1 class="text-4xl font-extrabold tracking-tight">Tentang SouvenirKu</h1>
+            <p class="text-blue-100 text-lg">Mengenal lebih dekat perjalanan, nilai, produk, hingga tim profesional di balik kesuksesan souvenir korporat Anda.</p>
+        </div>
+    </header>
+
+    <!-- Profil Singkat & Sejarah Perusahaan -->
+    <section class="py-20 bg-white" id="profil">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="Tim SouvenirKu" class="rounded-2xl shadow-xl w-full">
+            </div>
+            <div class="space-y-6">
+                <span class="text-blue-600 font-bold uppercase tracking-wider text-sm">Profil Singkat & Sejarah Perusahaan</span>
+                <h2 class="text-3xl font-bold text-gray-900">Mitra Terpercaya Kebutuhan Souvenir & Merchandise Kantor Anda</h2>
+                <p class="text-gray-600 leading-relaxed">Berdiri sejak tahun 2021, SouvenirKu berawal dari sebuah workshop kecil yang berfokus pada pemenuhan kebutuhan cinderamata event korporat. Seiring berjalannya waktu dan berkat komitmen tinggi terhadap kualitas, kami bertumbuh menjadi salah satu vendor merchandise terkemuka yang telah melayani ratusan instansi pemerintah, BUMN, dan perusahaan swasta.</p>
+                <p class="text-gray-600 leading-relaxed">Kami percaya bahwa setiap produk merchandise yang diberikan kepada klien, mitra, atau karyawan merepresentasikan citra dan prestise perusahaan Anda. Oleh karena itu, ketelitian bahan dan presisi cetak selalu menjadi prioritas kami.</p>
+                <div class="grid grid-cols-2 gap-6 pt-2">
+                    <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                        <h4 class="text-3xl font-extrabold text-blue-600">500+</h4>
+                        <p class="text-sm text-gray-500 mt-1">Klien Korporasi Puas</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                        <h4 class="text-3xl font-extrabold text-blue-600">10rb+</h4>
+                        <p class="text-sm text-gray-500 mt-1">Produk Dikirim per Bulan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visi dan Misi -->
+    <section class="py-20 bg-gray-50" id="visi-misi">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-blue-600 font-bold uppercase tracking-wider text-sm">Komitmen Kami</span>
+                <h2 class="text-3xl font-bold text-gray-900 mt-2">Visi & Misi SouvenirKu</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm space-y-4">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900">Visi</h3>
+                    <p class="text-gray-600 leading-relaxed">Menjadi perusahaan penyedia souvenir dan merchandise korporat nomor satu di Indonesia yang dikenal karena inovasi desain, kualitas premium, serta pelayanan profesional yang terpercaya.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm space-y-4">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900">Misi</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-blue-600 mt-1 mr-3"></i> Menyediakan produk merchandise berkualitas tinggi dengan harga kompetitif.</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-blue-600 mt-1 mr-3"></i> Memberikan pelayanan konsultasi dan kustomisasi desain yang responsif serta solutif.</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-blue-600 mt-1 mr-3"></i> Menjaga ketepatan waktu pengiriman demi kepuasan penuh setiap klien korporat.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nilai-Nilai Perusahaan -->
+    <section class="py-20 bg-white" id="nilai-perusahaan">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-blue-600 font-bold uppercase tracking-wider text-sm">Budaya Kerja & Fondasi</span>
+                <h2 class="text-3xl font-bold text-gray-900 mt-2">Nilai-Nilai Perusahaan (Core Values)</h2>
+                <p class="text-gray-600 mt-2">Prinsip dasar yang kami pegang teguh dalam menjalankan setiap lini operasional dan pelayanan.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 space-y-4">
+                    <div class="w-12 h-12 bg-blue-600 text-white rounded-lg flex items-center justify-center text-xl font-bold">01</div>
+                    <h3 class="text-xl font-bold text-gray-900">Quality First (Kualitas Utama)</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Selalu memberikan standar kualitas produk terbaik mulai dari pemilihan material baku hingga proses finishing detail.</p>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 space-y-4">
+                    <div class="w-12 h-12 bg-blue-600 text-white rounded-lg flex items-center justify-center text-xl font-bold">02</div>
+                    <h3 class="text-xl font-bold text-gray-900">Integrity (Integritas)</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Menjunjung tinggi kejujuran, transparansi harga, serta ketepatan komitmen tenggat waktu kepada seluruh klien.</p>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 space-y-4">
+                    <div class="w-12 h-12 bg-blue-600 text-white rounded-lg flex items-center justify-center text-xl font-bold">03</div>
+                    <h3 class="text-xl font-bold text-gray-900">Innovation (Inovasi)</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Terus beradaptasi mengikuti tren desain dan teknologi cetak terkini agar produk selalu relevan dan berkelas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tim dan Budaya Kerja -->
+    <section class="py-20 bg-gray-50" id="tim">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-blue-600 font-bold uppercase tracking-wider text-sm">Orang di Balik Layar</span>
+                <h2 class="text-3xl font-bold text-gray-900 mt-2">Tim dan Budaya Kerja Kami</h2>
+                <p class="text-gray-600 mt-2">Digerakkan oleh tenaga ahli kreatif, profesional, dan kolaboratif yang siap mewujudkan ide merchandise terbaik Anda.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center space-y-4">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Creative" class="w-28 h-28 rounded-full mx-auto object-cover">
+                    <div>
+                        <h3 class="font-bold text-lg text-gray-900">Divisi Kreatif & Desain</h3>
+                        <p class="text-blue-600 text-sm">Visual & Branding Specialist</p>
+                    </div>
+                    <p class="text-gray-600 text-sm">Selalu siap memberikan visualisasi produk dan mock-up digital yang menarik dan sesuai identitas brand Anda.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center space-y-4">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Production" class="w-28 h-28 rounded-full mx-auto object-cover">
+                    <div>
+                        <h3 class="font-bold text-lg text-gray-900">Divisi Produksi & QC</h3>
+                        <p class="text-blue-600 text-sm">Quality Control Expert</p>
+                    </div>
+                    <p class="text-gray-600 text-sm">Memastikan setiap tahapan cetak berjalan presisi melalui standar pengujian mutu yang ketat sebelum dikirim.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center space-y-4">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="Relations" class="w-28 h-28 rounded-full mx-auto object-cover">
+                    <div>
+                        <h3 class="font-bold text-lg text-gray-900">Divisi Pelayanan Klien</h3>
+                        <p class="text-blue-600 text-sm">Account Manager</p>
+                    </div>
+                    <p class="text-gray-600 text-sm">Responsif mendampingi konsultasi pesanan, negosiasi, hingga update status pengiriman secara berkala.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <div class="bg-blue-600 text-white p-1.5 rounded-lg text-lg font-bold">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <span class="text-xl font-extrabold text-white">Souvenir<span class="text-blue-500">Ku</span></span>
+                </div>
+                <p>Pusat pembuatan souvenir kantor, merchandise perusahaan, dan seminar kit profesional terpercaya di Indonesia.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">Tautan Cepat</h4>
+                <ul class="space-y-2">
+                    <li><a href="index.html" class="hover:text-white transition">Beranda</a></li>
+                    <li><a href="tentang.html" class="hover:text-white transition">Tentang Kami</a></li>
+                    <li><a href="produk.html" class="hover:text-white transition">Produk</a></li>
+                    <li><a href="blog.html" class="hover:text-white transition">Blog</a></li>
+                    <li><a href="pesan.html" class="hover:text-white transition">Kirimkan Pesan</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">Hubungi Kami</h4>
+                <p class="mb-2"><i class="fa-solid fa-location-dot mr-2"></i> Jl. Sudirman No. 45, Jakarta Selatan</p>
+                <p class="mb-2"><i class="fa-solid fa-phone mr-2"></i> +62 812-3456-7890</p>
+                <p><i class="fa-solid fa-envelope mr-2"></i> info@souvenirkantor.com</p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-gray-800 mt-8 pt-8 text-center text-xs">
+            &copy; 2026 SouvenirKu. Hak cipta dilindungi undang-undang.
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div id="fab-container" class="fixed bottom-6 right-6 z-50 flex flex-col-reverse items-center space-y-3 space-y-reverse transition-all duration-300">
+        <a id="wa-btn" href="https://wa.me/6281234567890?text=Halo%20SouvenirKu,%20saya%20tertarik%20untuk%20memesan%20souvenir." target="_blank" class="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-110 transition duration-300" title="Hubungi WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <button id="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-12 h-12 bg-[#529E85] text-white rounded-full flex items-center justify-center text-xl shadow-lg hover:scale-110 transition-all duration-300 opacity-0 invisible translate-y-4" title="Kembali ke Atas">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+    </div>
+
+    <script>
+        const btn = document.getElementById('menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        const navContainer = document.getElementById('desktop-menu');
+        const navItems = navContainer.querySelectorAll('.nav-item');
+        const indicator = document.getElementById('nav-indicator');
+
+        let activeItem = Array.from(navItems).find(item => item.classList.contains('font-bold') || item.classList.contains('text-blue-600')) || navItems[0];
+
+        function setIndicatorPosition(el) {
+            indicator.style.width = `${el.offsetWidth}px`;
+            indicator.style.left = `${el.offsetLeft}px`;
+        }
+
+        setIndicatorPosition(activeItem);
+
+        navItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                setIndicatorPosition(item);
+            });
+        });
+
+        navContainer.addEventListener('mouseleave', () => {
+            setIndicatorPosition(activeItem);
+        });
+
+        const scrollTopBtn = document.getElementById('scroll-top-btn');
+        const fabContainer = document.getElementById('fab-container');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.remove('opacity-0', 'invisible', 'translate-y-4');
+                scrollTopBtn.classList.add('opacity-100', 'visible', 'translate-y-0');
+                fabContainer.classList.remove('flex-col-reverse', 'space-y-reverse');
+                fabContainer.classList.add('flex-col');
+            } else {
+                scrollTopBtn.classList.remove('opacity-100', 'visible', 'translate-y-0');
+                scrollTopBtn.classList.add('opacity-0', 'invisible', 'translate-y-4');
+                fabContainer.classList.remove('flex-col');
+                fabContainer.classList.add('flex-col-reverse', 'space-y-reverse');
+            }
+        });
+    </script>
+</body>
+</html>

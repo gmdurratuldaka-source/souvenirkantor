@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirimkan Pesan & Testimoni Klien - SouvenirKu</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+    
+    /* Fix tap highlight and focus flash */
+    a, button, .nav-link, .nav-item, nav * {
+        -webkit-tap-highlight-color: transparent !important;
+        outline: none !important;
+    }
+    a:focus, button:focus, .nav-link:focus, .nav-item:focus {
+        outline: none !important;
+        box-shadow: none !important;
+    }
+</style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans relative">
+
+    <!-- Navbar dengan Efek Mouse-Following -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="bg-blue-600 text-white p-2 rounded-lg text-xl font-bold">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <span class="text-2xl font-extrabold text-blue-900 tracking-tight">Souvenir<span class="text-blue-600">Ku</span></span>
+                </div>
+                <!-- Navbar Desktop dengan Nav Background Mengikuti Cursor -->
+                <div id="desktop-menu" class="hidden md:flex items-center space-x-2 font-medium relative p-1.5 bg-gray-100 rounded-xl">
+                    <div id="nav-indicator" class="absolute top-1.5 bottom-1.5 bg-white rounded-lg shadow-sm transition-all duration-300 ease-out pointer-events-none"></div>
+
+                    <a href="index.html" class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Beranda</a>
+                    <a href="tentang.html" class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Tentang</a>
+                    <a href="produk.html" class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Produk</a>
+                    <a href="blog.html" class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Blog</a>
+
+                    <a href="pesan.html" class="relative z-10 bg-blue-600 text-white px-5 py-2.5 rounded-lg hover:bg-blue-700 transition shadow-sm ml-2">Kirimkan Pesan</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="menu-btn" class="text-gray-700 focus:outline-none text-2xl">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-4 pt-2 pb-4 space-y-2">
+            <a href="index.html" class="block py-2 text-gray-600">Beranda</a>
+            <a href="tentang.html" class="block py-2 text-gray-600">Tentang</a>
+            <a href="produk.html" class="block py-2 text-gray-600">Produk</a>
+            <a href="blog.html" class="block py-2 text-gray-600">Blog</a>
+
+            <a href="pesan.html" class="block py-2 text-blue-600 font-bold">Kirimkan Pesan</a>
+        </div>
+    </nav>
+
+    <!-- Header Halaman Kirimkan Pesan -->
+    <header class="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-16 px-4 text-center">
+        <div class="max-w-4xl mx-auto space-y-4">
+            <span class="bg-blue-800 text-blue-200 text-xs font-semibold px-3 py-1.5 rounded-full uppercase tracking-wider border border-blue-600">Suara & Pendapat Klien</span>
+            <h1 class="text-4xl font-extrabold tracking-tight">Kirimkan Pesan & Pendapat Anda</h1>
+            <p class="text-blue-100 text-lg">Sampaikan kesan, pesan, ulasan, atau pendapat mengenai layanan dan produk SouvenirKu. Pesan Anda akan langsung terhubung dan terkirim ke WhatsApp resmi kami.</p>
+        </div>
+    </header>
+
+    <!-- Konten Utama: Form Kirim Pesan & Pendapat Langsung ke WhatsApp -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden p-8 md:p-12">
+                <div class="text-center mb-10">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 shadow-sm">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900">Formulir Kirimkan Pesan / Pendapat</h2>
+                    <p class="text-gray-600 text-sm mt-2">Isi data dan pendapat Anda di bawah ini, lalu klik tombol kirim untuk meneruskannya langsung via WhatsApp.</p>
+                </div>
+
+                <form id="whatsapp-form" onsubmit="sendToWhatsApp(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-700 mb-2">Nama Lengkap / Perwakilan *</label>
+                            <input type="text" id="sender-name" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-700 mb-2">Nama Instansi / Perusahaan *</label>
+                            <input type="text" id="sender-company" required placeholder="Contoh: PT Sejahtera Mandiri" class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-700 mb-2">Nomor WhatsApp / Kontak *</label>
+                            <input type="tel" id="sender-phone" required placeholder="Contoh: 081234567890" class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-700 mb-2">Kategori Pesan / Pendapat *</label>
+                            <select id="sender-category" class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
+                                <option value="Ulasan & Testimoni Layanan">Ulasan & Testimoni Layanan</option>
+                                <option value="Pendapat / Saran Pengembangan">Pendapat / Saran Pengembangan</option>
+                                <option value="Konsultasi & Penawaran Produk">Konsultasi & Penawaran Produk</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-700 mb-2">Isi Pesan / Pendapat / Testimoni Anda *</label>
+                        <textarea id="sender-message" required rows="5" placeholder="Tuliskan pendapat, kesan, testimoni, atau pesan Anda secara detail di sini..." class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition"></textarea>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" class="w-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold py-4 px-8 rounded-xl shadow-lg transition duration-300 flex items-center justify-center space-x-3 text-base">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>Kirimkan Pesan ke WhatsApp</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni / Pendapat Pengguna Lain yang Telah Dikirim -->
+    <section class="py-16 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-blue-600 font-bold uppercase tracking-wider text-sm">Suara Klien</span>
+                <h2 class="text-3xl font-bold text-gray-900 mt-2">Pendapat & Testimoni Terbaru</h2>
+                <p class="text-gray-600 text-sm mt-2">Berikut adalah beberapa pesan dan ulasan nyata yang telah dikirimkan oleh mitra korporat kami.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm space-y-4">
+                    <div class="flex text-amber-400 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm italic leading-relaxed">"Pelayanan SouvenirKu sangat luar biasa. Pesanan tumbler custom untuk 500 karyawan selesai tepat waktu dengan hasil cetak grafir logo yang sangat tajam dan presisi."</p>
+                    <div>
+                        <h4 class="font-bold text-gray-900">Dimas Anggara</h4>
+                        <p class="text-xs text-gray-500">HR Director, PT Mitra Solusi Utama</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm space-y-4">
+                    <div class="flex text-amber-400 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm italic leading-relaxed">"Sangat terbantu dengan fitur digital mock-up gratisnya. Kami bisa melihat preview sebelum produksi massal. Pendapat saya, SouvenirKu adalah vendor terbaik saat ini!"</p>
+                    <div>
+                        <h4 class="font-bold text-gray-900">Dr. Melati Wijaya</h4>
+                        <p class="text-xs text-gray-500">Ketua Panitia Seminar Nasional</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm space-y-4">
+                    <div class="flex text-amber-400 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm italic leading-relaxed">"Agenda kulit dan flashdisk kartu untuk korporat kami tiba dengan packaging yang sangat rapi dan aman. Terima kasih SouvenirKu atas pelayanannya yang profesional."</p>
+                    <div>
+                        <h4 class="font-bold text-gray-900">Fajar Nugroho</h4>
+                        <p class="text-xs text-gray-500">Procurement Head, PT Bima Sakti</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Utama -->
+    <footer class="bg-gray-900 text-gray-400 py-12 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <div class="bg-blue-600 text-white p-1.5 rounded-lg text-lg font-bold">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <span class="text-xl font-extrabold text-white">Souvenir<span class="text-blue-500">Ku</span></span>
+                </div>
+                <p>Pusat pembuatan souvenir kantor, merchandise perusahaan, dan seminar kit profesional terpercaya di Indonesia.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">Tautan Cepat</h4>
+                <ul class="space-y-2">
+                    <li><a href="index.html" class="hover:text-white transition">Beranda</a></li>
+                    <li><a href="tentang.html" class="hover:text-white transition">Tentang Kami</a></li>
+                    <li><a href="produk.html" class="hover:text-white transition">Produk</a></li>
+                    <li><a href="blog.html" class="hover:text-white transition">Blog</a></li>
+                    <li><a href="pesan.html" class="hover:text-white transition">Kirimkan Pesan</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">Hubungi Kami</h4>
+                <p class="mb-2"><i class="fa-solid fa-location-dot mr-2"></i> Jl. Sudirman No. 45, Jakarta Selatan</p>
+                <p class="mb-2"><i class="fa-solid fa-phone mr-2"></i> +62 812-3456-7890</p>
+                <p><i class="fa-solid fa-envelope mr-2"></i> info@souvenirkantor.com</p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-gray-800 mt-8 pt-8 text-center text-xs">
+            &copy; 2026 SouvenirKu. Hak cipta dilindungi undang-undang.
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div id="fab-container" class="fixed bottom-6 right-6 z-50 flex flex-col-reverse items-center space-y-3 space-y-reverse transition-all duration-300">
+        <a id="wa-btn" href="https://wa.me/6281234567890?text=Halo%20SouvenirKu,%20saya%20tertarik%20untuk%20memesan%20souvenir." target="_blank" class="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-110 transition duration-300" title="Hubungi WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <button id="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-12 h-12 bg-[#529E85] text-white rounded-full flex items-center justify-center text-xl shadow-lg hover:scale-110 transition-all duration-300 opacity-0 invisible translate-y-4" title="Kembali ke Atas">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+    </div>
+
+    <script>
+        const btn = document.getElementById('menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        const navContainer = document.getElementById('desktop-menu');
+        const navItems = navContainer.querySelectorAll('.nav-item');
+        const indicator = document.getElementById('nav-indicator');
+
+        let activeItem = Array.from(navItems).find(item => item.classList.contains('font-semibold') || item.classList.contains('text-blue-600')) || navItems[0];
+
+        function setIndicatorPosition(el) {
+            indicator.style.width = `${el.offsetWidth}px`;
+            indicator.style.left = `${el.offsetLeft}px`;
+        }
+
+        setIndicatorPosition(activeItem);
+
+        navItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                setIndicatorPosition(item);
+            });
+        });
+
+        navContainer.addEventListener('mouseleave', () => {
+            setIndicatorPosition(activeItem);
+        });
+
+        const scrollTopBtn = document.getElementById('scroll-top-btn');
+        const fabContainer = document.getElementById('fab-container');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.remove('opacity-0', 'invisible', 'translate-y-4');
+                scrollTopBtn.classList.add('opacity-100', 'visible', 'translate-y-0');
+                fabContainer.classList.remove('flex-col-reverse', 'space-y-reverse');
+                fabContainer.classList.add('flex-col');
+            } else {
+                scrollTopBtn.classList.remove('opacity-100', 'visible', 'translate-y-0');
+                scrollTopBtn.classList.add('opacity-0', 'invisible', 'translate-y-4');
+                fabContainer.classList.remove('flex-col');
+                fabContainer.classList.add('flex-col-reverse', 'space-y-reverse');
+            }
+        });
+
+        // Fungsi untuk mengirim pesan dan pendapat langsung ke nomor WhatsApp
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('sender-name').value;
+            const company = document.getElementById('sender-company').value;
+            const phone = document.getElementById('sender-phone').value;
+            const category = document.getElementById('sender-category').value;
+            const message = document.getElementById('sender-message').value;
+
+            const waNumber = "6281234567890"; // Nomor WhatsApp tujuan
+            
+            const text = `Halo SouvenirKu, saya ingin mengirimkan pesan/pendapat:%0A%0A` +
+                         `*Kategori:* ${encodeURIComponent(category)}%0A` +
+                         `*Nama:* ${encodeURIComponent(name)}%0A` +
+                         `*Instansi/Perusahaan:* ${encodeURIComponent(company)}%0A` +
+                         `*No. Kontak:* ${encodeURIComponent(phone)}%0A%0A` +
+                         `*Isi Pesan / Pendapat:*%0A${encodeURIComponent(message)}`;
+
+            const waURL = `https://wa.me/${waNumber}?text=${text}`;
+            window.open(waURL, '_blank');
+        }
+    </script>
+</body>
+</html>
