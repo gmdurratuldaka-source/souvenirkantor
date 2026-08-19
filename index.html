@@ -1,225 +1,592 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth overflow-x-hidden">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Souvenir Kantor & Merchandise Eksklusif - SouvenirKu</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- ===== SEO On-Page Tags ===== -->
+    <title>SouvenirKu – Souvenir Kantor &amp; Merchandise Eksklusif Korporat</title>
+    <meta name="description" content="SouvenirKu adalah vendor souvenir kantor &amp; merchandise korporat terpercaya di Indonesia. Tumbler custom, agenda, flashdisk, powerbank dengan cetak logo presisi. Harga grosir, pengiriman tepat waktu.">
+    <meta name="keywords" content="souvenir kantor, merchandise korporat, souvenir perusahaan, tumbler custom, seminar kit, flashdisk promosi, powerbank custom, agenda kulit">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.souvenirku.id/index.html">
+
+    <!-- ===== Open Graph / WhatsApp Preview ===== -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.souvenirku.id/index.html">
+    <meta property="og:title" content="SouvenirKu – Souvenir Kantor &amp; Merchandise Eksklusif Korporat">
+    <meta property="og:description" content="Vendor souvenir kantor &amp; merchandise korporat terpercaya. Tumbler custom, seminar kit, flashdisk, powerbank dengan cetak logo presisi untuk perusahaan Anda.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="SouvenirKu">
+
+    <!-- ===== Twitter Card ===== -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SouvenirKu – Souvenir Kantor &amp; Merchandise Eksklusif Korporat">
+    <meta name="twitter:description" content="Vendor souvenir kantor &amp; merchandise korporat terpercaya di Indonesia.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+
+    <!-- ===== JSON-LD Schema Markup ===== -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["Organization", "LocalBusiness"],
+      "name": "SouvenirKu",
+      "url": "https://www.souvenirku.id",
+      "logo": "https://www.souvenirku.id/logo.png",
+      "description": "Vendor souvenir kantor dan merchandise korporat terpercaya di Indonesia. Spesialis tumbler custom, agenda kulit, flashdisk promosi, powerbank, dan seminar kit dengan cetak logo presisi.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Jl. Sudirman No. 45",
+        "addressLocality": "Jakarta Selatan",
+        "addressRegion": "DKI Jakarta",
+        "addressCountry": "ID"
+      },
+      "telephone": "+6281234567890",
+      "email": "info@souvenirkantor.com",
+      "openingHours": "Mo-Fr 08:00-17:00",
+      "areaServed": "Indonesia",
+      "priceRange": "Rp 18.000 - Rp 500.000",
+      "sameAs": [
+        "https://www.instagram.com/souvenirku",
+        "https://wa.me/6281234567890"
+      ]
+    }
+    </script>
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <!-- Font Awesome 6.6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
     <style>
-        html, body {
-            max-width: 100%;
-            overflow-x: hidden;
+        :root {
+            --sk-blue:      #1d4ed8;
+            --sk-blue-dark: #1e3a8a;
+            --sk-wa:        #25D366;
         }
-    
-    /* Fix tap highlight and focus flash */
-    a, button, .nav-link, .nav-item, nav * {
-        -webkit-tap-highlight-color: transparent !important;
-        outline: none !important;
-    }
-    a:focus, button:focus, .nav-link:focus, .nav-item:focus {
-        outline: none !important;
-        box-shadow: none !important;
-    }
-</style>
+
+        html, body { max-width: 100%; overflow-x: hidden; }
+
+        /* ===== Tap highlight & focus reset ===== */
+        a, button, .nav-link, .nav-item { -webkit-tap-highlight-color: transparent; }
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--sk-blue); outline-offset: 2px; }
+
+        /* ===== NAVBAR ===== */
+        .navbar-brand-logo {
+            background: var(--sk-blue);
+            color: #fff;
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+        }
+        .brand-text { font-size: 1.4rem; font-weight: 900; color: var(--sk-blue-dark); letter-spacing: -0.5px; }
+        .brand-text span { color: var(--sk-blue); }
+
+        /* Pill nav indicator */
+        #desktop-menu {
+            background: #f3f4f6;
+            border-radius: 14px;
+            padding: 6px;
+            position: relative;
+        }
+        #nav-indicator {
+            position: absolute;
+            top: 6px; bottom: 6px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0,0,0,.12);
+            transition: left .3s ease, width .3s ease;
+            pointer-events: none;
+        }
+        .nav-item-link {
+            position: relative;
+            z-index: 1;
+            padding: 6px 16px;
+            border-radius: 8px;
+            color: #4b5563;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color .2s;
+            white-space: nowrap;
+        }
+        .nav-item-link.active-nav, .nav-item-link:hover { color: var(--sk-blue); }
+        .nav-cta {
+            background: var(--sk-blue);
+            color: #fff !important;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-left: 8px;
+            transition: background .2s;
+        }
+        .nav-cta:hover { background: var(--sk-blue-dark); }
+
+        /* Mobile menu */
+        #mobile-menu { overflow: hidden; transition: max-height .3s ease, opacity .3s ease; }
+        #mobile-menu.sk-closed { max-height: 0; opacity: 0; }
+        #mobile-menu.sk-open   { max-height: 420px; opacity: 1; }
+        .mobile-nav-link {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 12px; border-radius: 10px;
+            color: #374151; text-decoration: none; font-size: .95rem;
+            transition: background .2s;
+        }
+        .mobile-nav-link:hover, .mobile-nav-link.active-mobile { background: #eff6ff; color: var(--sk-blue); }
+        .mobile-nav-link.active-mobile { font-weight: 700; }
+        .mobile-nav-cta {
+            background: var(--sk-blue); color: #fff;
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 12px; border-radius: 10px;
+            text-decoration: none; font-weight: 700; font-size: .95rem;
+            transition: background .2s; margin-top: 4px;
+        }
+        .mobile-nav-cta:hover { background: var(--sk-blue-dark); color:#fff; }
+
+        /* ===== Hero ===== */
+        .hero-section {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+            padding: 96px 0;
+            overflow: hidden;
+            position: relative;
+        }
+        .hero-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,.05);
+            pointer-events: none;
+        }
+        .hero-badge {
+            background: rgba(30,58,138,.7);
+            border: 1px solid #3b82f6;
+            color: #bfdbfe;
+            font-size: .7rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            display: inline-block;
+        }
+        .hero-card {
+            background: rgba(255,255,255,.15);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 20px;
+            padding: 24px;
+        }
+        .star-rating { color: #fbbf24; font-size: .8rem; }
+
+        /* ===== Product Card ===== */
+        .product-card-home {
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+        .product-card-home:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(29,78,216,.13);
+        }
+
+        /* ===== Fade-in ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeInUp .55s ease both; }
+
+        /* ===== Section badges ===== */
+        .section-badge {
+            font-size: .75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: var(--sk-blue);
+        }
+
+        /* ===== FAB ===== */
+        @keyframes wa-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37,211,102,.55); }
+            60%       { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+        }
+        #wa-btn { animation: wa-pulse 2.2s ease-out infinite; }
+
+        /* FAB scroll-to-top transition */
+        #scroll-top-btn {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+            transition: opacity .3s, visibility .3s, transform .3s;
+        }
+        #scroll-top-btn.fab-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* ===== Misc utilities ===== */
+        .img-cover { object-fit: cover; width: 100%; }
+        .rounded-xl-custom { border-radius: 16px !important; }
+        .rounded-2xl-custom { border-radius: 20px !important; }
+        .border-subtle { border: 1px solid #f1f5f9; }
+    </style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans relative">
+<body class="bg-light text-dark">
 
-    <!-- Navbar dengan Efek Mouse-Following -->
-    <nav class="bg-white shadow-md sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-20 items-center">
-                <div class="flex items-center space-x-2">
-                    <div class="bg-blue-600 text-white p-2 rounded-lg text-xl font-bold">
-                        <i class="fa-solid fa-briefcase"></i>
-                    </div>
-                    <span class="text-2xl font-extrabold text-blue-900 tracking-tight">Souvenir<span class="text-blue-600">Ku</span></span>
-                </div>
-                <!-- Navbar Desktop dengan Nav Background Mengikuti Cursor -->
-                <div id="desktop-menu" class="hidden md:flex items-center space-x-2 font-medium relative p-1.5 bg-gray-100 rounded-xl">
-                    <!-- Elemen Indikator yang Bergerak -->
-                    <div id="nav-indicator" class="absolute top-1.5 bottom-1.5 bg-white rounded-lg shadow-sm transition-all duration-300 ease-out pointer-events-none"></div>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="bg-white shadow-sm sticky-top" style="z-index:1030;">
+        <div class="container-xl px-3 px-md-4">
+            <div class="d-flex justify-content-between align-items-center" style="height:80px;">
 
-                    <a href="index.html" class="nav-item relative z-10 px-4 py-2 text-blue-600 font-semibold transition">Beranda</a>
-                    <a href="tentang.html" class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Tentang</a>
-                    <a href="produk.html" class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Produk</a>
-                    <a href="blog.html" class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Blog</a>
-                    <a href="pesan.html" class="relative z-10 bg-blue-600 text-white px-5 py-2.5 rounded-lg hover:bg-blue-700 transition shadow-sm ml-2">Kirimkan Pesan</a>
+                <!-- Logo -->
+                <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none">
+                    <div class="navbar-brand-logo"><i class="fa-solid fa-briefcase"></i></div>
+                    <span class="brand-text">Souvenir<span>Ku</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div id="desktop-menu" class="d-none d-md-flex align-items-center gap-1">
+                    <div id="nav-indicator"></div>
+                    <a href="index.html"   class="nav-item-link active-nav" data-nav>Beranda</a>
+                    <a href="tentang.html" class="nav-item-link" data-nav>Tentang</a>
+                    <a href="produk.html"  class="nav-item-link" data-nav>Produk</a>
+                    <a href="blog.html"    class="nav-item-link" data-nav>Blog</a>
+                    <a href="pesan.html"   class="nav-cta">Kirimkan Pesan</a>
                 </div>
-                <div class="md:hidden flex items-center">
-                    <button id="menu-btn" class="text-gray-700 focus:outline-none text-2xl">
-                        <i class="fa-solid fa-bars"></i>
-                    </button>
-                </div>
+
+                <!-- Hamburger -->
+                <button id="menu-btn" class="d-md-none btn btn-outline-secondary border-0 rounded-3 p-2"
+                        aria-label="Buka atau tutup menu navigasi mobile"
+                        aria-expanded="false" aria-controls="mobile-menu">
+                    <i id="menu-icon" class="fa-solid fa-bars fs-5"></i>
+                </button>
             </div>
         </div>
+
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-4 pt-2 pb-4 space-y-2">
-            <a href="index.html" class="block py-2 text-blue-600 font-medium">Beranda</a>
-            <a href="tentang.html" class="block py-2 text-gray-600">Tentang</a>
-            <a href="produk.html" class="block py-2 text-gray-600">Produk</a>
-            <a href="blog.html" class="block py-2 text-gray-600">Blog</a>
-            <a href="pesan.html" class="block py-2 text-blue-600 font-bold">Pesan Sekarang</a>
+        <div id="mobile-menu" class="sk-closed d-md-none bg-white border-top px-3 pt-2 pb-3">
+            <a href="index.html"   class="mobile-nav-link active-mobile"><i class="fa-solid fa-house fa-fw"></i>Beranda</a>
+            <a href="tentang.html" class="mobile-nav-link"><i class="fa-solid fa-circle-info fa-fw"></i>Tentang</a>
+            <a href="produk.html"  class="mobile-nav-link"><i class="fa-solid fa-box fa-fw"></i>Produk</a>
+            <a href="blog.html"    class="mobile-nav-link"><i class="fa-solid fa-newspaper fa-fw"></i>Blog</a>
+            <a href="pesan.html"   class="mobile-nav-cta"><i class="fa-brands fa-whatsapp fa-fw"></i>Pesan Sekarang</a>
         </div>
     </nav>
 
-    <!-- 1. Hero Section -->
-    <header id="beranda" class="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-24 px-6 md:px-12 lg:px-16 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <div class="space-y-6 z-10 text-left">
-                <span class="inline-block bg-blue-800 text-blue-200 text-xs font-semibold px-3.5 py-1.5 rounded-full uppercase tracking-wider border border-blue-600 shadow-sm">
-                    Solusi Merchandise Perusahaan No. 1
-                </span>
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-                    Tingkatkan Branding Perusahaan dengan Souvenir Berkelas
-                </h1>
-                <p class="text-blue-100 text-lg md:text-xl font-normal leading-relaxed">
-                    Sediakan merchandise profesional berkualitas tinggi untuk klien, seminar, event kantor, dan karyawan Anda. Desain kustom sesuai identitas brand.
-                </p>
-                <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 pt-4">
-                    <a href="produk.html" class="bg-white text-blue-900 font-bold px-8 py-3.5 rounded-lg text-center hover:bg-blue-50 transition duration-200 shadow-lg">
-                        Lihat produk
-                    </a>
-                    <a href="pesan.html" class="border-2 border-white text-white font-bold px-8 py-3.5 rounded-lg text-center hover:bg-white hover:text-blue-900 transition duration-200">
-                        Konsultasi Gratis
-                    </a>
+    <!-- ===== HERO SECTION ===== -->
+    <header id="beranda" class="hero-section text-white">
+        <div class="hero-circle" style="width:384px;height:384px;top:-96px;right:-96px;"></div>
+        <div class="hero-circle" style="width:256px;height:256px;bottom:-64px;left:-64px;"></div>
+        <div class="container-xl px-3 px-md-4">
+            <div class="row align-items-center g-5">
+                <div class="col-12 col-md-6 fade-in">
+                    <span class="hero-badge mb-3">Solusi Merchandise Perusahaan No. 1</span>
+                    <h1 class="fw-bolder lh-sm mt-3" style="font-size:clamp(2rem,5vw,3.5rem);">
+                        Tingkatkan Branding Perusahaan dengan Souvenir Berkelas
+                    </h1>
+                    <p class="text-primary-emphasis opacity-75 mt-3 fs-5" style="color:#bfdbfe!important;">
+                        Sediakan merchandise profesional berkualitas tinggi untuk klien, seminar, event kantor, dan karyawan Anda. Desain kustom sesuai identitas brand.
+                    </p>
+                    <div class="d-flex flex-column flex-sm-row gap-3 mt-4">
+                        <a href="produk.html" class="btn btn-light text-primary fw-bold px-4 py-3 rounded-3 shadow">
+                            <i class="fa-solid fa-box-open me-2"></i>Lihat Produk
+                        </a>
+                        <a href="pesan.html" class="btn btn-outline-light fw-bold px-4 py-3 rounded-3">
+                            <i class="fa-solid fa-comment-dots me-2"></i>Konsultasi Gratis
+                        </a>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 mt-3">
+                        <div class="star-rating">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <small style="color:#bfdbfe;">4.9/5 &middot; 500+ Perusahaan Puas</small>
+                    </div>
                 </div>
-            </div>
-            <div class="relative flex justify-center md:justify-end">
-                <div class="w-full max-w-md bg-white/15 backdrop-blur-md p-6 rounded-2xl border border-white/25 shadow-2xl">
-                    <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=600&q=80" alt="Souvenir Kantor" class="rounded-xl shadow-md w-full h-72 object-cover">
-                    <div class="mt-4 text-center">
-                        <p class="text-sm font-medium text-blue-200">Dipercaya oleh 500+ Perusahaan Nasional</p>
+
+                <div class="col-12 col-md-6 d-flex justify-content-center justify-content-md-end">
+                    <div class="hero-card w-100" style="max-width:440px;">
+                        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&amp;fit=crop&amp;w=600&amp;q=80"
+                             alt="Souvenir kantor eksklusif dari SouvenirKu untuk perusahaan dan korporasi"
+                             width="600" height="400"
+                             class="img-cover rounded-3 shadow" style="height:288px;">
+                        <p class="text-center small mt-3" style="color:#bfdbfe;">Dipercaya oleh 500+ Perusahaan Nasional</p>
                     </div>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Bukti Sosial -->
-    <section class="py-12 bg-white border-b border-gray-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p class="text-sm font-semibold uppercase tracking-wider text-gray-400 mb-8">Telah Dipercaya Berbagai Perusahaan & Instansi Terkemuka</p>
-            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 items-center opacity-70">
-                <div class="flex items-center justify-center space-x-2 text-xl font-bold text-gray-700">
-                    <i class="fa-solid fa-building-columns"></i> <span>Bank Mandiri</span>
+    <!-- ===== BUKTI SOSIAL ===== -->
+    <section class="py-5 bg-white border-bottom">
+        <div class="container-xl px-3 px-md-4 text-center">
+            <p class="text-uppercase text-muted small fw-semibold ls-wide mb-4" style="letter-spacing:.1em;">Telah Dipercaya Berbagai Perusahaan &amp; Instansi Terkemuka</p>
+            <div class="row row-cols-2 row-cols-md-5 g-4 align-items-center opacity-50">
+                <div class="col">
+                    <div class="d-flex align-items-center justify-content-center gap-2 fw-bold text-secondary">
+                        <i class="fa-solid fa-building-columns"></i><span>Bank Mandiri</span>
+                    </div>
                 </div>
-                <div class="flex items-center justify-center space-x-2 text-xl font-bold text-gray-700">
-                    <i class="fa-solid fa-bolt"></i> <span>PLN Indonesia</span>
+                <div class="col">
+                    <div class="d-flex align-items-center justify-content-center gap-2 fw-bold text-secondary">
+                        <i class="fa-solid fa-bolt"></i><span>PLN Indonesia</span>
+                    </div>
                 </div>
-                <div class="flex items-center justify-center space-x-2 text-xl font-bold text-gray-700">
-                    <i class="fa-solid fa-shield-halved"></i> <span>Telkomsel</span>
+                <div class="col">
+                    <div class="d-flex align-items-center justify-content-center gap-2 fw-bold text-secondary">
+                        <i class="fa-solid fa-signal"></i><span>Telkomsel</span>
+                    </div>
                 </div>
-                <div class="flex items-center justify-center space-x-2 text-xl font-bold text-gray-700">
-                    <i class="fa-solid fa-hospital"></i> <span>Pertamina</span>
+                <div class="col">
+                    <div class="d-flex align-items-center justify-content-center gap-2 fw-bold text-secondary">
+                        <i class="fa-solid fa-droplet"></i><span>Pertamina</span>
+                    </div>
                 </div>
-                <div class="flex items-center justify-center space-x-2 text-xl font-bold text-gray-700 col-span-2 md:col-span-1">
-                    <i class="fa-solid fa-graduation-cap"></i> <span>Universitas Indonesia</span>
+                <div class="col col-span-2 col-md-1">
+                    <div class="d-flex align-items-center justify-content-center gap-2 fw-bold text-secondary">
+                        <i class="fa-solid fa-graduation-cap"></i><span>Univ. Indonesia</span>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Keunggulan Layanan -->
-    <section id="keunggulan" class="py-20 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span class="text-blue-600 font-bold uppercase tracking-wider text-sm">Nilai Jual Unik</span>
-            <h2 class="text-3xl font-bold text-gray-900 mt-2">Mengapa Memilih SouvenirKu?</h2>
-            <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Kami memberikan layanan lengkap mulai dari desain hingga produk sampai di meja kantor Anda.</p>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 text-left">
-                <div class="p-8 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition">
-                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-6">
-                        <i class="fa-solid fa-medal"></i>
+    <!-- ===== KEUNGGULAN LAYANAN ===== -->
+    <section id="keunggulan" class="py-5" style="padding-top:80px!important;padding-bottom:80px!important;">
+        <div class="container-xl px-3 px-md-4 text-center">
+            <p class="section-badge">Nilai Jual Unik</p>
+            <h2 class="fw-bold fs-2 mt-1">Mengapa Memilih SouvenirKu?</h2>
+            <p class="text-muted mt-2 mx-auto" style="max-width:560px;">Kami memberikan layanan lengkap mulai dari desain hingga produk sampai di meja kantor Anda.</p>
+
+            <div class="row g-4 mt-4 text-start">
+                <div class="col-12 col-md-4">
+                    <div class="product-card-home bg-white rounded-2xl-custom border-subtle p-4 p-lg-5 h-100">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-4" style="width:56px;height:56px;background:#eff6ff;color:#1d4ed8;font-size:1.5rem;">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+                        <h3 class="fw-bold fs-5">Kualitas Premium</h3>
+                        <p class="text-muted small mt-1">Material pilihan terbaik dengan hasil cetak logo (sablon, laser, UV, grafir) yang tajam dan tahan lama.</p>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-2">Kualitas Premium</h3>
-                    <p class="text-gray-600">Material pilihan terbaik dengan hasil cetak logo (sablon, laser, UV, grafir) yang tajam dan tahan lama.</p>
                 </div>
-                <div class="p-8 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition">
-                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-6">
-                        <i class="fa-solid fa-tags"></i>
+                <div class="col-12 col-md-4">
+                    <div class="product-card-home bg-white rounded-2xl-custom border-subtle p-4 p-lg-5 h-100">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-4" style="width:56px;height:56px;background:#eff6ff;color:#1d4ed8;font-size:1.5rem;">
+                            <i class="fa-solid fa-tags"></i>
+                        </div>
+                        <h3 class="fw-bold fs-5">Harga Kompetitif</h3>
+                        <p class="text-muted small mt-1">Penawaran harga terbaik untuk pemesanan grosir maupun partai besar dengan sistem transparan tanpa biaya tersembunyi.</p>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-2">Harga Kompetitif</h3>
-                    <p class="text-gray-600">Penawaran harga terbaik untuk pemesanan grosir maupun partai besar dengan sistem transparan tanpa biaya tersembunyi.</p>
                 </div>
-                <div class="p-8 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition">
-                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-6">
-                        <i class="fa-solid fa-truck-fast"></i>
+                <div class="col-12 col-md-4">
+                    <div class="product-card-home bg-white rounded-2xl-custom border-subtle p-4 p-lg-5 h-100">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-4" style="width:56px;height:56px;background:#eff6ff;color:#1d4ed8;font-size:1.5rem;">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+                        <h3 class="fw-bold fs-5">Tepat Waktu</h3>
+                        <p class="text-muted small mt-1">Komitmen tinggi terhadap deadline acara atau event kantor Anda dengan garansi pengiriman aman ke seluruh Indonesia.</p>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-2">Tepat Waktu</h3>
-                    <p class="text-gray-600">Komitmen tinggi terhadap deadline acara atau event kantor Anda dengan garansi pengiriman aman ke seluruh Indonesia.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Kategori Produk Unggulan -->
-    <section id="produk" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <span class="text-blue-600 font-bold uppercase tracking-wider text-sm">Katalog Pilihan</span>
-                <h2 class="text-3xl font-bold text-gray-900 mt-2">Kategori Produk Unggulan</h2>
-                <p class="text-gray-600 mt-2">Pilihan merchandise eksklusif yang siap dikustomisasi dengan logo perusahaan Anda.</p>
+    <!-- ===== KATEGORI PRODUK UNGGULAN ===== -->
+    <section id="produk" class="bg-white" style="padding-top:80px;padding-bottom:80px;">
+        <div class="container-xl px-3 px-md-4">
+            <div class="text-center mb-5">
+                <p class="section-badge">Katalog Pilihan</p>
+                <h2 class="fw-bold fs-2 mt-1">Kategori Produk Unggulan</h2>
+                <p class="text-muted mt-1">Pilihan merchandise eksklusif yang siap dikustomisasi dengan logo perusahaan Anda.</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="bg-gray-50 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition group border border-gray-100">
-                    <div class="overflow-hidden h-52">
-                        <img src="https://images.unsplash.com/photo-1514517517853-e9dffc00c71e?auto=format&fit=crop&w=500&q=80" alt="Tumbler" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    </div>
-                    <div class="p-5">
-                        <span class="text-xs font-semibold text-blue-600 uppercase">Drinkware</span>
-                        <h3 class="font-bold text-lg text-gray-900 mt-1">Tumbler Stainless Custom</h3>
-                        <p class="text-sm text-gray-500 mt-1">Tahan panas & dingin, cetak logo laser.</p>
-                        <div class="mt-4 flex justify-between items-center">
-                            <span class="text-blue-900 font-extrabold">Mulai Rp 65.000</span>
-                            <a href="pesan.html" class="bg-blue-600 text-white text-sm px-3 py-1.5 rounded hover:bg-blue-700 transition">Pesan</a>
+            <div class="row g-4">
+                <!-- Card 1 -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="product-card-home bg-light rounded-xl-custom shadow-sm border-subtle overflow-hidden h-100">
+                        <div class="overflow-hidden" style="height:208px;">
+                            <img src="https://images.unsplash.com/photo-1514517517853-e9dffc00c71e?auto=format&amp;fit=crop&amp;w=500&amp;q=80"
+                                 alt="Tumbler stainless steel custom cetak logo perusahaan"
+                                 width="500" height="300" loading="lazy"
+                                 class="img-cover transition-zoom" style="height:100%;transition:transform .5s;">
+                        </div>
+                        <div class="p-4">
+                            <span class="text-primary small fw-bold text-uppercase">Drinkware</span>
+                            <h3 class="fw-bold fs-6 mt-1">Tumbler Stainless Custom</h3>
+                            <p class="text-muted small mt-1">Tahan panas &amp; dingin, cetak logo laser engraving.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="fw-bolder" style="color:#1e3a8a;">Mulai Rp 65.000</span>
+                                <a href="pesan.html?produk=Tumbler+Stainless+Custom&amp;kategori=Drinkware&amp;harga=Rp+65.000"
+                                   class="btn btn-primary btn-sm rounded-3"
+                                   aria-label="Pesan Tumbler Stainless Custom">Pesan</a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-gray-50 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition group border border-gray-100">
-                    <div class="overflow-hidden h-52">
-                        <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=500&q=80" alt="Agenda" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    </div>
-                    <div class="p-5">
-                        <span class="text-xs font-semibold text-blue-600 uppercase">Stationery</span>
-                        <h3 class="font-bold text-lg text-gray-900 mt-1">Agenda & Notebook Kulit</h3>
-                        <p class="text-sm text-gray-500 mt-1">Cover kulit sintetis eksklusif + emboss logo.</p>
-                        <div class="mt-4 flex justify-between items-center">
-                            <span class="text-blue-900 font-extrabold">Mulai Rp 45.000</span>
-                            <a href="pesan.html" class="bg-blue-600 text-white text-sm px-3 py-1.5 rounded hover:bg-blue-700 transition">Pesan</a>
+                <!-- Card 2 -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="product-card-home bg-light rounded-xl-custom shadow-sm border-subtle overflow-hidden h-100">
+                        <div class="overflow-hidden" style="height:208px;">
+                            <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&amp;fit=crop&amp;w=500&amp;q=80"
+                                 alt="Agenda dan notebook kulit sintetis cetak emboss logo korporat"
+                                 width="500" height="300" loading="lazy"
+                                 class="img-cover" style="height:100%;">
+                        </div>
+                        <div class="p-4">
+                            <span class="text-primary small fw-bold text-uppercase">Stationery</span>
+                            <h3 class="fw-bold fs-6 mt-1">Agenda &amp; Notebook Kulit</h3>
+                            <p class="text-muted small mt-1">Cover kulit sintetis eksklusif + emboss logo.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="fw-bolder" style="color:#1e3a8a;">Mulai Rp 45.000</span>
+                                <a href="pesan.html?produk=Agenda+%26+Notebook+Kulit&amp;kategori=Stationery&amp;harga=Rp+45.000"
+                                   class="btn btn-primary btn-sm rounded-3"
+                                   aria-label="Pesan Agenda &amp; Notebook Kulit">Pesan</a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-gray-50 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition group border border-gray-100">
-                    <div class="overflow-hidden h-52">
-                        <img src="https://images.unsplash.com/photo-1628744448840-55bdb2497bd4?auto=format&fit=crop&w=500&q=80" alt="Flashdisk" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    </div>
-                    <div class="p-5">
-                        <span class="text-xs font-semibold text-blue-600 uppercase">Tech & Gadget</span>
-                        <h3 class="font-bold text-lg text-gray-900 mt-1">Flashdisk Kartu / Metal</h3>
-                        <p class="text-sm text-gray-500 mt-1">Kapasitas 16GB/32GB chip original.</p>
-                        <div class="mt-4 flex justify-between items-center">
-                            <span class="text-blue-900 font-extrabold">Mulai Rp 35.000</span>
-                            <a href="pesan.html" class="bg-blue-600 text-white text-sm px-3 py-1.5 rounded hover:bg-blue-700 transition">Pesan</a>
+                <!-- Card 3 -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="product-card-home bg-light rounded-xl-custom shadow-sm border-subtle overflow-hidden h-100">
+                        <div class="overflow-hidden" style="height:208px;">
+                            <img src="https://images.unsplash.com/photo-1628744448840-55bdb2497bd4?auto=format&amp;fit=crop&amp;w=500&amp;q=80"
+                                 alt="Flashdisk kartu dan metal custom logo perusahaan kapasitas 16GB 32GB"
+                                 width="500" height="300" loading="lazy"
+                                 class="img-cover" style="height:100%;">
+                        </div>
+                        <div class="p-4">
+                            <span class="text-primary small fw-bold text-uppercase">Tech &amp; Gadget</span>
+                            <h3 class="fw-bold fs-6 mt-1">Flashdisk Kartu / Metal</h3>
+                            <p class="text-muted small mt-1">Kapasitas 16GB/32GB chip original bergaransi.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="fw-bolder" style="color:#1e3a8a;">Mulai Rp 35.000</span>
+                                <a href="pesan.html?produk=Flashdisk+Kartu+%2F+Metal&amp;kategori=Tech+%26+Gadget&amp;harga=Rp+35.000"
+                                   class="btn btn-primary btn-sm rounded-3"
+                                   aria-label="Pesan Flashdisk Kartu / Metal">Pesan</a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-gray-50 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition group border border-gray-100">
-                    <div class="overflow-hidden h-52">
-                        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=500&q=80" alt="Powerbank" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <!-- Card 4 -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="product-card-home bg-light rounded-xl-custom shadow-sm border-subtle overflow-hidden h-100">
+                        <div class="overflow-hidden" style="height:208px;">
+                            <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&amp;fit=crop&amp;w=500&amp;q=80"
+                                 alt="Powerbank 10000mAh slim design custom logo perusahaan"
+                                 width="500" height="300" loading="lazy"
+                                 class="img-cover" style="height:100%;">
+                        </div>
+                        <div class="p-4">
+                            <span class="text-primary small fw-bold text-uppercase">Tech &amp; Gadget</span>
+                            <h3 class="fw-bold fs-6 mt-1">Powerbank 10000mAh</h3>
+                            <p class="text-muted small mt-1">Desain slim, aman &amp; garansi resmi.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="fw-bolder" style="color:#1e3a8a;">Mulai Rp 120.000</span>
+                                <a href="pesan.html?produk=Powerbank+10000mAh&amp;kategori=Tech+%26+Gadget&amp;harga=Rp+120.000"
+                                   class="btn btn-primary btn-sm rounded-3"
+                                   aria-label="Pesan Powerbank 10000mAh">Pesan</a>
+                            </div>
+                        </div>
                     </div>
-                    <div class="p-5">
-                        <span class="text-xs font-semibold text-blue-600 uppercase">Tech & Gadget</span>
-                        <h3 class="font-bold text-lg text-gray-900 mt-1">Powerbank 10000mAh</h3>
-                        <p class="text-sm text-gray-500 mt-1">Desain slim, aman & garansi resmi.</p>
-                        <div class="mt-4 flex justify-between items-center">
-                            <span class="text-blue-900 font-extrabold">Mulai Rp 120.000</span>
-                            <a href="pesan.html" class="bg-blue-600 text-white text-sm px-3 py-1.5 rounded hover:bg-blue-700 transition">Pesan</a>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="produk.html" class="btn btn-primary btn-lg rounded-3 px-5 py-3 shadow">
+                    Lihat Semua Produk <i class="fa-solid fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROSES PEMESANAN ===== -->
+    <section class="bg-light border-top border-bottom" style="padding-top:80px;padding-bottom:80px;">
+        <div class="container-xl px-3 px-md-4">
+            <div class="text-center mb-5" style="max-width:560px;margin-inline:auto;">
+                <p class="section-badge">Alur Mudah &amp; Cepat</p>
+                <h2 class="fw-bold fs-2 mt-1">Highlight Proses Pemesanan</h2>
+                <p class="text-muted mt-1">4 langkah mudah memesan souvenir impian untuk perusahaan Anda.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="product-card-home bg-white p-4 rounded-2xl-custom border-subtle shadow-sm text-center h-100">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 fw-bold fs-5 text-white" style="width:48px;height:48px;background:#1d4ed8;">1</div>
+                        <h3 class="fw-bold fs-6">Konsultasi &amp; Pilih Produk</h3>
+                        <p class="text-muted small mt-1">Hubungi tim kami atau isi form untuk menentukan jenis produk dan jumlah pesanan.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="product-card-home bg-white p-4 rounded-2xl-custom border-subtle shadow-sm text-center h-100">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 fw-bold fs-5 text-white" style="width:48px;height:48px;background:#1d4ed8;">2</div>
+                        <h3 class="fw-bold fs-6">Desain &amp; Mock-up</h3>
+                        <p class="text-muted small mt-1">Tim desainer kami akan membuatkan preview visual logo pada produk secara gratis.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="product-card-home bg-white p-4 rounded-2xl-custom border-subtle shadow-sm text-center h-100">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 fw-bold fs-5 text-white" style="width:48px;height:48px;background:#1d4ed8;">3</div>
+                        <h3 class="fw-bold fs-6">Proses Produksi</h3>
+                        <p class="text-muted small mt-1">Pengerjaan cetak logo massal dilakukan secara teliti dengan kontrol mutu yang ketat.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="product-card-home bg-white p-4 rounded-2xl-custom border-subtle shadow-sm text-center h-100">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 fw-bold fs-5 text-white" style="width:48px;height:48px;background:#1d4ed8;">4</div>
+                        <h3 class="fw-bold fs-6">Pengiriman Aman</h3>
+                        <p class="text-muted small mt-1">Produk dikemas rapi dan dikirim tepat waktu langsung ke alamat kantor atau lokasi acara.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONI ===== -->
+    <section id="testimoni" class="bg-white" style="padding-top:80px;padding-bottom:80px;">
+        <div class="container-xl px-3 px-md-4">
+            <div class="text-center mb-5" style="max-width:560px;margin-inline:auto;">
+                <p class="section-badge">Apa Kata Klien Kami</p>
+                <h2 class="fw-bold fs-2 mt-1">Testimoni Perusahaan</h2>
+                <p class="text-muted mt-1">Kepuasan mitra korporat adalah prioritas utama dan bukti nyata kualitas layanan kami.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-md-4">
+                    <div class="product-card-home bg-light rounded-2xl-custom border-subtle p-4 p-lg-5 h-100">
+                        <div class="star-rating mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-muted small fst-italic lh-lg">"Pesan tumbler custom untuk acara gathering kantor hasilnya sangat memuaskan. Kualitas grafir logo tajam dan pengiriman tepat waktu!"</p>
+                        <div class="mt-3">
+                            <h4 class="fw-bold mb-0 fs-6">Andi Pratama</h4>
+                            <p class="text-muted" style="font-size:.75rem;">Procurement Manager, PT Maju Jaya</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="product-card-home bg-light rounded-2xl-custom border-subtle p-4 p-lg-5 h-100">
+                        <div class="star-rating mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-muted small fst-italic lh-lg">"Seminar kit dari SouvenirKu sangat rapi. Harganya bersahabat untuk skala besar dan pelayanannya sangat responsif."</p>
+                        <div class="mt-3">
+                            <h4 class="fw-bold mb-0 fs-6">Siti Rahma</h4>
+                            <p class="text-muted" style="font-size:.75rem;">Event Coordinator, Universitas Indonesia</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="product-card-home bg-light rounded-2xl-custom border-subtle p-4 p-lg-5 h-100">
+                        <div class="star-rating mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-muted small fst-italic lh-lg">"Sangat terbantu dengan layanan digital mock-up gratisnya. Jadi tahu persis hasil jadinya sebelum dicetak massal."</p>
+                        <div class="mt-3">
+                            <h4 class="fw-bold mb-0 fs-6">Rian Hidayat</h4>
+                            <p class="text-muted" style="font-size:.75rem;">HR Manager, Korporasi Swasta</p>
                         </div>
                     </div>
                 </div>
@@ -227,204 +594,177 @@
         </div>
     </section>
 
-    <!-- Highlight Proses Pemesanan -->
-    <section class="py-20 bg-gray-50 border-t border-b border-gray-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="text-blue-600 font-bold uppercase tracking-wider text-sm">Alur Mudah & Cepat</span>
-                <h2 class="text-3xl font-bold text-gray-900 mt-2">Highlight Proses Pemesanan</h2>
-                <p class="text-gray-600 mt-2">4 langkah mudah memesan souvenir impian untuk perusahaan Anda.</p>
+    <!-- ===== FAQ ===== -->
+    <section id="faq" class="bg-light border-top" style="padding-top:80px;padding-bottom:80px;">
+        <div class="container-xl px-3 px-md-4" style="max-width:896px;">
+            <div class="text-center mb-5">
+                <p class="section-badge">Pertanyaan Umum</p>
+                <h2 class="fw-bold fs-2 mt-1">Frequently Asked Questions (FAQ)</h2>
+                <p class="text-muted mt-1">Temukan jawaban seputar pemesanan produk dan layanan kami.</p>
             </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center space-y-4 relative">
-                    <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center text-lg font-bold mx-auto">1</div>
-                    <h3 class="font-bold text-lg text-gray-900">Konsultasi & Pilih Produk</h3>
-                    <p class="text-gray-600 text-sm">Hubungi tim kami atau isi form untuk menentukan jenis produk dan jumlah pesanan.</p>
+            <div class="d-flex flex-column gap-3">
+                <div class="product-card-home bg-white p-4 rounded-3 border">
+                    <h3 class="fw-bold fs-6 mb-2">Berapa minimum jumlah pemesanan (MOQ) souvenir?</h3>
+                    <p class="text-muted small mb-0">Minimum pemesanan bervariasi tergantung jenis produk, umumnya mulai dari 50 pcs untuk produk kustom logo korporat.</p>
                 </div>
-                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center space-y-4 relative">
-                    <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center text-lg font-bold mx-auto">2</div>
-                    <h3 class="font-bold text-lg text-gray-900">Desain & Mock-up</h3>
-                    <p class="text-gray-600 text-sm">Tim desainer kami akan membuatkan preview visual logo pada produk secara gratis.</p>
+                <div class="product-card-home bg-white p-4 rounded-3 border">
+                    <h3 class="fw-bold fs-6 mb-2">Bagaimana cara mendapatkan sampel fisik produk?</h3>
+                    <p class="text-muted small mb-0">Anda dapat menghubungi tim Account Manager kami via WhatsApp untuk mengajukan permohonan pengiriman sampel produk fisik ke kantor Anda.</p>
                 </div>
-                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center space-y-4 relative">
-                    <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center text-lg font-bold mx-auto">3</div>
-                    <h3 class="font-bold text-lg text-gray-900">Proses Produksi</h3>
-                    <p class="text-gray-600 text-sm">Pengerjaan cetak logo massal dilakukan secara teliti dengan kontrol mutu yang ketat.</p>
+                <div class="product-card-home bg-white p-4 rounded-3 border">
+                    <h3 class="fw-bold fs-6 mb-2">Berapa lama estimasi waktu pengerjaan produksi?</h3>
+                    <p class="text-muted small mb-0">Estimasi waktu pengerjaan berkisar antara 3 hingga 7 hari kerja setelah desain digital mock-up disetujui dan pembayaran DP dilakukan.</p>
                 </div>
-                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center space-y-4 relative">
-                    <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center text-lg font-bold mx-auto">4</div>
-                    <h3 class="font-bold text-lg text-gray-900">Pengiriman Aman</h3>
-                    <p class="text-gray-600 text-sm">Produk dikemas rapi dan dikirim tepat waktu langsung ke alamat kantor atau lokasi acara.</p>
+                <div class="product-card-home bg-white p-4 rounded-3 border">
+                    <h3 class="fw-bold fs-6 mb-2">Apakah melayani pembuatan Faktur Pajak untuk perusahaan?</h3>
+                    <p class="text-muted small mb-0">Ya, kami adalah badan usaha resmi (PT/CV) yang dapat menerbitkan Faktur Pajak resmi (E-Faktur) untuk kebutuhan transaksi perusahaan maupun instansi.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Testimoni -->
-    <section id="testimoni" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="text-blue-600 font-bold uppercase tracking-wider text-sm">Apa Kata Klien Kami</span>
-                <h2 class="text-3xl font-bold text-gray-900 mt-2">Testimoni Perusahaan</h2>
-                <p class="text-gray-600 mt-2">Kepuasan mitra korporat adalah prioritas utama dan bukti nyata kualitas layanan kami.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm space-y-4">
-                    <div class="flex text-amber-400 text-sm">
-                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+    <!-- ===== FOOTER ===== -->
+    <footer id="kontak" class="bg-dark text-secondary py-5" style="font-size:.875rem;">
+        <div class="container-xl px-3 px-md-4">
+            <div class="row g-4">
+                <div class="col-12 col-md-4">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <div class="navbar-brand-logo" style="font-size:1rem;"><i class="fa-solid fa-briefcase"></i></div>
+                        <span style="font-size:1.2rem;font-weight:900;color:#fff;">Souvenir<span style="color:#60a5fa;">Ku</span></span>
                     </div>
-                    <p class="text-gray-600 text-sm italic leading-relaxed">"Pesan tumbler custom untuk acara gathering kantor hasilnya sangat memuaskan. Kualitas grafir logo tajam dan pengiriman tepat waktu!"</p>
-                    <div>
-                        <h4 class="font-bold text-gray-900">Andi Pratama</h4>
-                        <p class="text-xs text-gray-500">Procurement Manager, PT Maju Jaya</p>
+                    <p>Pusat pembuatan souvenir kantor, merchandise perusahaan, dan seminar kit profesional terpercaya di Indonesia.</p>
+                </div>
+                <div class="col-12 col-md-4">
+                    <h4 class="text-white fw-bold mb-3">Tautan Cepat</h4>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="index.html"   class="text-secondary text-decoration-none footer-link">Beranda</a></li>
+                        <li><a href="tentang.html" class="text-secondary text-decoration-none footer-link">Tentang Kami</a></li>
+                        <li><a href="produk.html"  class="text-secondary text-decoration-none footer-link">Produk</a></li>
+                        <li><a href="blog.html"    class="text-secondary text-decoration-none footer-link">Blog</a></li>
+                        <li><a href="pesan.html"   class="text-secondary text-decoration-none footer-link">Kirimkan Pesan</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-4">
+                    <h4 class="text-white fw-bold mb-3">Hubungi Kami</h4>
+                    <p class="mb-2"><i class="fa-solid fa-location-dot me-2 text-primary"></i>Jl. Sudirman No. 45, Jakarta Selatan</p>
+                    <p class="mb-2"><i class="fa-solid fa-phone me-2 text-primary"></i>+62 812-3456-7890</p>
+                    <p><i class="fa-solid fa-envelope me-2 text-primary"></i>info@souvenirkantor.com</p>
+                    <div class="d-flex gap-2 mt-3">
+                        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer"
+                           aria-label="Hubungi SouvenirKu via WhatsApp"
+                           class="d-inline-flex align-items-center justify-content-center rounded-circle text-white"
+                           style="width:36px;height:36px;background:#25D366;transition:transform .2s;"
+                           onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                        <a href="https://www.instagram.com/souvenirku" target="_blank" rel="noopener noreferrer"
+                           aria-label="Ikuti SouvenirKu di Instagram"
+                           class="d-inline-flex align-items-center justify-content-center rounded-circle text-white"
+                           style="width:36px;height:36px;background:#1d4ed8;transition:transform .2s;"
+                           onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
                     </div>
-                </div>
-                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm space-y-4">
-                    <div class="flex text-amber-400 text-sm">
-                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                    </div>
-                    <p class="text-gray-600 text-sm italic leading-relaxed">"Seminar kit dari SouvenirKu sangat rapi. Harganya bersahabat untuk skala besar dan pelayanannya sangat responsif."</p>
-                    <div>
-                        <h4 class="font-bold text-gray-900">Siti Rahma</h4>
-                        <p class="text-xs text-gray-500">Event Coordinator, Universitas Indonesia</p>
-                    </div>
-                </div>
-                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm space-y-4">
-                    <div class="flex text-amber-400 text-sm">
-                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                    </div>
-                    <p class="text-gray-600 text-sm italic leading-relaxed">"Sangat terbantu dengan layanan digital mock-up gratisnya. Jadi tahu persis hasil jadinya sebelum dicetak massal."</p>
-                    <div>
-                        <h4 class="font-bold text-gray-900">Rian Hidayat</h4>
-                        <p class="text-xs text-gray-500">HR Manager, Korporasi Swasta</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="py-20 bg-gray-50 border-t border-gray-200">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <span class="text-blue-600 font-bold uppercase tracking-wider text-sm">Pertanyaan Umum</span>
-                <h2 class="text-3xl font-bold text-gray-900 mt-2">Frequently Asked Questions (FAQ)</h2>
-                <p class="text-gray-600 mt-2">Temukan jawaban seputar pemesanan produk dan layanan kami.</p>
-            </div>
-
-            <div class="space-y-4">
-                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                    <h3 class="font-bold text-lg text-gray-900 mb-2">Berapa minimum jumlah pemesanan (MOQ) souvenir?</h3>
-                    <p class="text-gray-600 text-sm">Minimum pemesanan bervariasi tergantung jenis produk, umumnya mulai dari 50 pcs untuk produk kustom logo korporat.</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                    <h3 class="font-bold text-lg text-gray-900 mb-2">Bagaimana cara mendapatkan sampel fisik produk?</h3>
-                    <p class="text-gray-600 text-sm">Anda dapat menghubungi tim Account Manager kami via WhatsApp untuk mengajukan permohonan pengiriman sampel produk fisik ke kantor Anda.</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                    <h3 class="font-bold text-lg text-gray-900 mb-2">Berapa lama estimasi waktu pengerjaan produksi?</h3>
-                    <p class="text-gray-600 text-sm">Estimasi waktu pengerjaan berkisar antara 3 hingga 7 hari kerja setelah desain digital mock-up disetujui dan pembayaran DP dilakukan.</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                    <h3 class="font-bold text-lg text-gray-900 mb-2">Apakah melayani pembuatan Faktur Pajak untuk perusahaan?</h3>
-                    <p class="text-gray-600 text-sm">Ya, kami adalah badan usaha resmi (PT/CV) yang dapat menerbitkan Faktur Pajak resmi (E-Faktur) untuk kebutuhan transaksi perusahaan maupun instansi.</p>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Footer Utama -->
-    <footer id="kontak" class="bg-gray-900 text-gray-400 py-12 text-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div>
-                <div class="flex items-center space-x-2 mb-4">
-                    <div class="bg-blue-600 text-white p-1.5 rounded-lg text-lg font-bold">
-                        <i class="fa-solid fa-briefcase"></i>
-                    </div>
-                    <span class="text-xl font-extrabold text-white">Souvenir<span class="text-blue-500">Ku</span></span>
-                </div>
-                <p>Pusat pembuatan souvenir kantor, merchandise perusahaan, dan seminar kit profesional terpercaya di Indonesia.</p>
+            <div class="border-top border-secondary mt-4 pt-4 text-center" style="font-size:.75rem;">
+                &copy; 2026 SouvenirKu. Hak cipta dilindungi undang-undang. | Souvenir Kantor &amp; Merchandise Korporat Terpercaya
             </div>
-            <div>
-                <h4 class="text-white font-bold mb-4">Tautan Cepat</h4>
-                <ul class="space-y-2">
-                    <li><a href="index.html" class="hover:text-white transition">Beranda</a></li>
-                    <li><a href="tentang.html" class="hover:text-white transition">Tentang Kami</a></li>
-                    <li><a href="produk.html" class="hover:text-white transition">Produk</a></li>
-                    <li><a href="blog.html" class="hover:text-white transition">Blog</a></li>
-                    <li><a href="pesan.html" class="hover:text-white transition">Kirimkan Pesan</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 class="text-white font-bold mb-4">Hubungi Kami</h4>
-                <p class="mb-2"><i class="fa-solid fa-location-dot mr-2"></i> Jl. Sudirman No. 45, Jakarta Selatan</p>
-                <p class="mb-2"><i class="fa-solid fa-phone mr-2"></i> +62 812-3456-7890</p>
-                <p><i class="fa-solid fa-envelope mr-2"></i> info@souvenirkantor.com</p>
-            </div>
-        </div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-gray-800 mt-8 pt-8 text-center text-xs">
-            &copy; 2026 SouvenirKu. Hak cipta dilindungi undang-undang.
         </div>
     </footer>
 
-    <!-- Floating Action Buttons -->
-    <div id="fab-container" class="fixed bottom-6 right-6 z-50 flex flex-col-reverse items-center space-y-3 space-y-reverse transition-all duration-300">
-        <a id="wa-btn" href="https://wa.me/6281234567890?text=Halo%20SouvenirKu,%20saya%20tertarik%20untuk%20memesan%20souvenir." target="_blank" class="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-110 transition duration-300" title="Hubungi WhatsApp">
-            <i class="fa-brands fa-whatsapp"></i>
-        </a>
-        <button id="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-12 h-12 bg-[#529E85] text-white rounded-full flex items-center justify-center text-xl shadow-lg hover:scale-110 transition-all duration-300 opacity-0 invisible translate-y-4" title="Kembali ke Atas">
+    <!-- ===== FLOATING ACTION BUTTONS ===== -->
+    <div id="fab-container" class="position-fixed d-flex flex-column align-items-end gap-2" style="bottom:24px;right:20px;z-index:1050;">
+        <!-- Scroll to top -->
+        <button id="scroll-top-btn"
+                onclick="window.scrollTo({top:0,behavior:'smooth'})"
+                aria-label="Kembali ke bagian atas halaman"
+                class="d-flex align-items-center justify-content-center rounded-circle text-white shadow-lg"
+                style="width:44px;height:44px;background:#374151;border:none;cursor:pointer;">
             <i class="fa-solid fa-arrow-up"></i>
         </button>
+        <!-- WhatsApp -->
+        <a id="wa-btn"
+           href="https://wa.me/6281234567890?text=Halo%20SouvenirKu%2C%20saya%20tertarik%20untuk%20memesan%20souvenir%20kantor.%20Boleh%20minta%20informasi%20lebih%20lanjut%3F"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Chat langsung dengan SouvenirKu via WhatsApp"
+           class="d-flex align-items-center gap-2 text-white text-decoration-none rounded-pill shadow-lg px-4"
+           style="height:56px;background:#25D366;transition:transform .3s;">
+            <i class="fa-brands fa-whatsapp fs-4"></i>
+            <span class="d-none d-sm-inline fw-bold" style="font-size:.875rem;">Chat WA</span>
+        </a>
     </div>
 
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
     <script>
-        const btn = document.getElementById('menu-btn');
-        const menu = document.getElementById('mobile-menu');
-        btn.addEventListener('click', () => {
-            menu.classList.toggle('hidden');
+    // ===== HAMBURGER MENU =====
+    (function() {
+        var btn  = document.getElementById('menu-btn');
+        var menu = document.getElementById('mobile-menu');
+        var icon = document.getElementById('menu-icon');
+
+        btn.addEventListener('click', function() {
+            var isOpen = menu.classList.contains('sk-open');
+            if (isOpen) {
+                menu.classList.replace('sk-open', 'sk-closed');
+                icon.className = 'fa-solid fa-bars fs-5';
+                btn.setAttribute('aria-expanded', 'false');
+            } else {
+                menu.classList.replace('sk-closed', 'sk-open');
+                icon.className = 'fa-solid fa-xmark fs-5';
+                btn.setAttribute('aria-expanded', 'true');
+            }
         });
 
-        const navContainer = document.getElementById('desktop-menu');
-        const navItems = navContainer.querySelectorAll('.nav-item');
-        const indicator = document.getElementById('nav-indicator');
-
-        let activeItem = Array.from(navItems).find(item => item.classList.contains('text-blue-600')) || navItems[0];
-
-        function setIndicatorPosition(el) {
-            indicator.style.width = `${el.offsetWidth}px`;
-            indicator.style.left = `${el.offsetLeft}px`;
-        }
-
-        setIndicatorPosition(activeItem);
-
-        navItems.forEach(item => {
-            item.addEventListener('mouseenter', () => {
-                setIndicatorPosition(item);
+        document.querySelectorAll('.mobile-nav-link, .mobile-nav-cta').forEach(function(link) {
+            link.addEventListener('click', function() {
+                menu.classList.replace('sk-open', 'sk-closed');
+                icon.className = 'fa-solid fa-bars fs-5';
+                btn.setAttribute('aria-expanded', 'false');
             });
         });
 
-        navContainer.addEventListener('mouseleave', () => {
-            setIndicatorPosition(activeItem);
-        });
-
-        const scrollTopBtn = document.getElementById('scroll-top-btn');
-        const fabContainer = document.getElementById('fab-container');
-
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) {
-                scrollTopBtn.classList.remove('opacity-0', 'invisible', 'translate-y-4');
-                scrollTopBtn.classList.add('opacity-100', 'visible', 'translate-y-0');
-                fabContainer.classList.remove('flex-col-reverse', 'space-y-reverse');
-                fabContainer.classList.add('flex-col');
-            } else {
-                scrollTopBtn.classList.remove('opacity-100', 'visible', 'translate-y-0');
-                scrollTopBtn.classList.add('opacity-0', 'invisible', 'translate-y-4');
-                fabContainer.classList.remove('flex-col');
-                fabContainer.classList.add('flex-col-reverse', 'space-y-reverse');
+        document.addEventListener('click', function(e) {
+            if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.replace('sk-open', 'sk-closed');
+                icon.className = 'fa-solid fa-bars fs-5';
+                btn.setAttribute('aria-expanded', 'false');
             }
         });
+    })();
+
+    // ===== DESKTOP NAV INDICATOR =====
+    (function() {
+        var navContainer = document.getElementById('desktop-menu');
+        if (!navContainer) return;
+        var navItems  = navContainer.querySelectorAll('[data-nav]');
+        var indicator = document.getElementById('nav-indicator');
+        var activeItem = Array.from(navItems).find(function(el) { return el.classList.contains('active-nav'); }) || navItems[0];
+
+        function setPos(el) {
+            indicator.style.width = el.offsetWidth + 'px';
+            indicator.style.left  = el.offsetLeft  + 'px';
+        }
+        setPos(activeItem);
+        navItems.forEach(function(item) {
+            item.addEventListener('mouseenter', function() { setPos(item); });
+        });
+        navContainer.addEventListener('mouseleave', function() { setPos(activeItem); });
+    })();
+
+    // ===== SCROLL-TO-TOP BUTTON =====
+    (function() {
+        var scrollBtn = document.getElementById('scroll-top-btn');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 350) {
+                scrollBtn.classList.add('fab-visible');
+            } else {
+                scrollBtn.classList.remove('fab-visible');
+            }
+        }, { passive: true });
+    })();
     </script>
 </body>
 </html>

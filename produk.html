@@ -3,67 +3,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Katalog Produk & Detail - SouvenirKu</title>
-    <!-- Tailwind CSS CDN -->
+
+    <!-- ===== SEO On-Page Tags ===== -->
+    <title>Katalog Produk Souvenir Kantor & Merchandise Korporat – SouvenirKu</title>
+    <meta name="description" content="Katalog lengkap souvenir kantor & merchandise korporat: tumbler stainless custom, agenda kulit, flashdisk kartu, powerbank, seminar kit, kaos korporat. Harga grosir kompetitif, cetak logo presisi.">
+    <meta name="keywords" content="katalog souvenir kantor, tumbler custom, agenda kulit perusahaan, flashdisk promosi, powerbank custom, seminar kit, kaos korporat, merchandise perusahaan">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.souvenirku.id/produk.html">
+
+    <!-- ===== Open Graph / WhatsApp Preview ===== -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.souvenirku.id/produk.html">
+    <meta property="og:title" content="Katalog Produk Souvenir Kantor & Merchandise Korporat – SouvenirKu">
+    <meta property="og:description" content="Temukan beragam pilihan merchandise eksklusif: tumbler, agenda, flashdisk, powerbank, seminar kit, apparel dengan cetak logo presisi untuk branding perusahaan Anda.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1514517517853-e9dffc00c71e?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="SouvenirKu">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Katalog Produk Souvenir Kantor – SouvenirKu">
+    <meta name="twitter:description" content="Merchandise korporat premium: tumbler, agenda, flashdisk, powerbank & seminar kit custom logo perusahaan.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1514517517853-e9dffc00c71e?auto=format&fit=crop&w=1200&q=80">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        html, body {
-            max-width: 100%;
-            overflow-x: hidden;
+        html, body { max-width: 100%; overflow-x: hidden; }
+
+        a, button, .nav-link, .nav-item, nav * {
+            -webkit-tap-highlight-color: transparent !important;
+            outline: none !important;
         }
-    
-    /* Fix tap highlight and focus flash */
-    a, button, .nav-link, .nav-item, nav * {
-        -webkit-tap-highlight-color: transparent !important;
-        outline: none !important;
-    }
-    a:focus, button:focus, .nav-link:focus, .nav-item:focus {
-        outline: none !important;
-        box-shadow: none !important;
-    }
-</style>
+        a:focus, button:focus { outline: none !important; box-shadow: none !important; }
+
+        /* ===== WhatsApp FAB Pulse ===== */
+        @keyframes wa-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+            60%       { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+        }
+        #wa-btn { animation: wa-pulse 2.2s ease-out infinite; }
+
+        /* ===== Product Card Hover ===== */
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.13);
+        }
+
+        /* ===== Card Fade-In Animation ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .card-animate {
+            animation: fadeInUp 0.4s ease both;
+        }
+
+        /* ===== Thumbnail Active Border ===== */
+        .thumb-item.active { border-color: #2563eb; }
+        .thumb-item { border: 2px solid transparent; transition: border-color 0.2s; }
+        .thumb-item:hover { border-color: #93c5fd; }
+
+        /* ===== Filter Bar hide scrollbar ===== */
+        .scrollbar-none::-webkit-scrollbar { display: none; }
+        .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* ===== Mobile menu ===== */
+        #mobile-menu {
+            transition: max-height 0.3s ease, opacity 0.3s ease;
+            overflow: hidden;
+        }
+        #mobile-menu.hidden { max-height: 0; opacity: 0; }
+        #mobile-menu:not(.hidden) { max-height: 400px; opacity: 1; }
+
+        /* Color button active */
+        .color-btn.active { outline: 3px solid #2563eb; outline-offset: 2px; }
+
+        /* Print method active */
+        .print-btn.active {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+            color: #1e3a8a;
+            font-weight: 700;
+        }
+
+        /* ===== QUICK VIEW MODAL ===== */
+        #quickview-modal {
+            transition: opacity 0.25s ease;
+        }
+        #quickview-modal.modal-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #quickview-panel {
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+            transform: scale(0.94) translateY(12px);
+            opacity: 0;
+        }
+        #quickview-modal:not(.modal-hidden) #quickview-panel {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+        body.modal-open { overflow: hidden; }
+    </style>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans relative">
 
-    <!-- Navbar Navigation dengan Efek Mouse-Following -->
+    <!-- ===== NAVBAR ===== -->
     <nav class="bg-white shadow-md sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-20 items-center">
-                <div class="flex items-center space-x-2">
-                    <div class="bg-blue-600 text-white p-2 rounded-lg text-xl font-bold">
-                        <i class="fa-solid fa-briefcase"></i>
-                    </div>
+                <a href="index.html" class="flex items-center space-x-2">
+                    <div class="bg-blue-600 text-white p-2 rounded-lg text-xl font-bold"><i class="fa-solid fa-briefcase"></i></div>
                     <span class="text-2xl font-extrabold text-blue-900 tracking-tight">Souvenir<span class="text-blue-600">Ku</span></span>
-                </div>
-                <!-- Navbar Desktop dengan Nav Background Mengikuti Cursor -->
+                </a>
+
                 <div id="desktop-menu" class="hidden md:flex items-center space-x-2 font-medium relative p-1.5 bg-gray-100 rounded-xl">
                     <div id="nav-indicator" class="absolute top-1.5 bottom-1.5 bg-white rounded-lg shadow-sm transition-all duration-300 ease-out pointer-events-none"></div>
-
-                    <a href="index.html" class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Beranda</a>
+                    <a href="index.html"   class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Beranda</a>
                     <a href="tentang.html" class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Tentang</a>
-                    <a href="produk.html" class="nav-item relative z-10 px-4 py-2 text-blue-600 font-bold transition">Produk</a>
-                    <a href="blog.html" class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Blog</a>
-                    <a href="pesan.html" class="relative z-10 bg-blue-600 text-white px-5 py-2.5 rounded-lg hover:bg-blue-700 transition shadow-sm ml-2">Kirimkan Pesan</a>
+                    <a href="produk.html"  class="nav-item relative z-10 px-4 py-2 text-blue-600 font-bold transition">Produk</a>
+                    <a href="blog.html"    class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Blog</a>
+                    <a href="pesan.html"   class="relative z-10 bg-blue-600 text-white px-5 py-2.5 rounded-lg hover:bg-blue-700 transition shadow-sm ml-2">Kirimkan Pesan</a>
                 </div>
+
                 <div class="md:hidden flex items-center">
-                    <button id="menu-btn" class="text-gray-700 focus:outline-none text-2xl">
-                        <i class="fa-solid fa-bars"></i>
+                    <button id="menu-btn" aria-label="Toggle Menu" class="text-gray-700 text-2xl w-10 h-10 flex items-center justify-center rounded-lg hover:bg-gray-100 transition">
+                        <i id="menu-icon" class="fa-solid fa-bars"></i>
                     </button>
                 </div>
             </div>
         </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-4 pt-2 pb-4 space-y-2">
-            <a href="index.html" class="block py-2 text-gray-600">Beranda</a>
-            <a href="tentang.html" class="block py-2 text-gray-600">Tentang</a>
-            <a href="produk.html" class="block py-2 text-blue-600 font-bold">Produk</a>
-            <a href="blog.html" class="block py-2 text-gray-600">Blog</a>
-            <a href="pesan.html" class="block py-2 text-blue-600 font-bold">Pesan Sekarang</a>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-4 pt-2 pb-4 space-y-1">
+            <a href="index.html"   class="mobile-link flex items-center py-2.5 px-3 rounded-lg text-gray-700 hover:bg-gray-50 transition"><i class="fa-solid fa-house w-5 mr-2"></i>Beranda</a>
+            <a href="tentang.html" class="mobile-link flex items-center py-2.5 px-3 rounded-lg text-gray-700 hover:bg-gray-50 transition"><i class="fa-solid fa-circle-info w-5 mr-2"></i>Tentang</a>
+            <a href="produk.html"  class="mobile-link flex items-center py-2.5 px-3 rounded-lg text-blue-600 font-bold bg-blue-50"><i class="fa-solid fa-box w-5 mr-2"></i>Produk</a>
+            <a href="blog.html"    class="mobile-link flex items-center py-2.5 px-3 rounded-lg text-gray-700 hover:bg-gray-50 transition"><i class="fa-solid fa-newspaper w-5 mr-2"></i>Blog</a>
+            <a href="pesan.html"   class="mobile-link flex items-center py-2.5 px-3 rounded-lg bg-blue-600 text-white font-bold mt-1 hover:bg-blue-700 transition"><i class="fa-brands fa-whatsapp w-5 mr-2"></i>Pesan Sekarang</a>
         </div>
     </nav>
 
-    <!-- Page Header -->
+    <!-- ===== PAGE HEADER ===== -->
     <header class="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-12 px-4 text-center">
         <div class="max-w-4xl mx-auto space-y-3">
             <span class="bg-blue-800 text-blue-200 text-xs font-semibold px-3 py-1.5 rounded-full uppercase tracking-wider border border-blue-600">Katalog Lengkap</span>
@@ -72,39 +154,46 @@
         </div>
     </header>
 
-    <!-- SECTION 1: Fitur Utama & Navigasi Filter/Pencarian -->
-    <section class="py-8 bg-white border-b border-gray-200 sticky top-20 z-40 shadow-sm">
+    <!-- ===== FILTER & SEARCH BAR ===== -->
+    <section class="py-5 bg-white border-b border-gray-200 sticky top-20 z-40 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+            <div class="flex flex-col md:flex-row gap-3 items-center justify-between">
+
+                <!-- Search -->
                 <div class="relative w-full md:w-80">
-                    <input type="text" placeholder="Cari souvenir (contoh: Tumbler, Flashdisk)..." class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
-                    <div class="absolute left-3 top-3 text-gray-400">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                    </div>
+                    <input id="search-input" type="text" placeholder="Cari produk (Tumbler, Flashdisk, Kaos)..."
+                           class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition"
+                           autocomplete="off">
+                    <div class="absolute left-3 top-3 text-gray-400"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    <button id="clear-search" class="absolute right-3 top-3 text-gray-400 hover:text-gray-600 hidden">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
                 </div>
 
-                <div class="flex items-center space-x-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-none">
-                    <button onclick="filterProduct('semua')" class="filter-btn px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold whitespace-nowrap shadow-sm">Semua Produk</button>
-                    <button onclick="filterProduct('drinkware')" class="filter-btn px-4 py-2 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-lg text-sm font-medium whitespace-nowrap transition">Drinkware</button>
-                    <button onclick="filterProduct('stationery')" class="filter-btn px-4 py-2 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-lg text-sm font-medium whitespace-nowrap transition">Stationery</button>
-                    <button onclick="filterProduct('tech')" class="filter-btn px-4 py-2 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-lg text-sm font-medium whitespace-nowrap transition">Tech & Gadget</button>
-                    <button onclick="filterProduct('seminar')" class="filter-btn px-4 py-2 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-lg text-sm font-medium whitespace-nowrap transition">Seminar Kit</button>
+                <!-- Filter Buttons -->
+                <div class="flex items-center space-x-2 overflow-x-auto w-full md:w-auto pb-1 md:pb-0 scrollbar-none">
+                    <button data-filter="semua"      class="filter-btn active-filter px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shadow-sm bg-blue-600 text-white transition">Semua Produk</button>
+                    <button data-filter="drinkware"  class="filter-btn px-4 py-2 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-lg text-sm font-medium whitespace-nowrap transition">Drinkware</button>
+                    <button data-filter="stationery" class="filter-btn px-4 py-2 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-lg text-sm font-medium whitespace-nowrap transition">Stationery</button>
+                    <button data-filter="tech"       class="filter-btn px-4 py-2 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-lg text-sm font-medium whitespace-nowrap transition">Tech & Gadget</button>
+                    <button data-filter="seminar"    class="filter-btn px-4 py-2 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-lg text-sm font-medium whitespace-nowrap transition">Seminar Kit</button>
+                    <button data-filter="apparel"    class="filter-btn px-4 py-2 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-lg text-sm font-medium whitespace-nowrap transition">Apparel</button>
                 </div>
 
+                <!-- Sort -->
                 <div class="flex items-center space-x-2 w-full md:w-auto justify-end">
                     <span class="text-xs text-gray-500 whitespace-nowrap font-medium">Urutkan:</span>
-                    <select class="bg-gray-50 border border-gray-300 text-gray-700 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                        <option>Paling Populer</option>
-                        <option>Harga: Terendah ke Tertinggi</option>
-                        <option>Harga: Tertinggi ke Terendah</option>
-                        <option>Terbaru</option>
+                    <select id="sort-select" class="bg-gray-50 border border-gray-300 text-gray-700 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        <option value="popular">Paling Populer</option>
+                        <option value="price-asc">Harga: Terendah</option>
+                        <option value="price-desc">Harga: Tertinggi</option>
                     </select>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 2: Tampilan Kartu Produk -->
+    <!-- ===== PRODUCT GRID ===== -->
     <section class="py-16 bg-gray-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center mb-8">
@@ -112,238 +201,28 @@
                     <h2 class="text-2xl font-bold text-gray-900">Koleksi Produk Pilihan</h2>
                     <p class="text-sm text-gray-500 mt-1">Pilih produk dan dapatkan konsultasi mock-up desain gratis</p>
                 </div>
-                <span class="text-sm font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-100">Menampilkan 4 Produk Unggulan</span>
+                <span id="product-count" class="text-sm font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-100">Menampilkan 0 Produk</span>
             </div>
 
-            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- Product Card 1 -->
-                <div class="product-card bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden flex flex-col group relative" data-category="drinkware">
-                    <div class="absolute top-3 left-3 z-10 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">Best Seller</div>
-                    <div class="relative overflow-hidden h-56 bg-gray-100">
-                        <img src="https://images.unsplash.com/photo-1514517517853-e9dffc00c71e?auto=format&fit=crop&w=500&q=80" alt="Tumbler" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center space-x-2">
-                            <a href="produk.html#product-detail" class="bg-white text-gray-900 p-2.5 rounded-full hover:bg-blue-600 hover:text-white transition shadow-lg" title="Lihat Detail"><i class="fa-solid fa-eye"></i></a>
-                        </div>
-                    </div>
-                    <div class="p-5 flex flex-col flex-grow justify-between">
-                        <div>
-                            <div class="flex justify-between items-center text-xs text-gray-500 mb-1">
-                                <span class="font-semibold text-blue-600 uppercase tracking-wider">Drinkware</span>
-                                <span><i class="fa-solid fa-star text-amber-400 mr-1"></i>4.9 (120+)</span>
-                            </div>
-                            <h3 class="font-bold text-gray-900 text-lg group-hover:text-blue-600 transition">Tumbler Stainless Custom</h3>
-                            <p class="text-gray-500 text-xs mt-1.5 line-clamp-2">Tumbler vakum berbahan stainless steel 304 tahan panas & dingin hingga 12 jam dengan metode laser engraving.</p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
-                            <div>
-                                <span class="text-xs text-gray-400 block">Harga Mulai</span>
-                                <span class="text-blue-900 font-extrabold text-base">Rp 65.000</span>
-                            </div>
-                            <a href="pesan.html" class="bg-blue-600 text-white text-xs font-bold px-3.5 py-2 rounded-lg hover:bg-blue-700 transition shadow-sm">Detail & Pesan</a>
-                        </div>
-                    </div>
-                </div>
+            <!-- Grid: diisi otomatis oleh JavaScript dari data produk -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
 
-                <!-- Product Card 2 -->
-                <div class="product-card bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden flex flex-col group relative" data-category="stationery">
-                    <div class="absolute top-3 left-3 z-10 bg-blue-600 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">Populer</div>
-                    <div class="relative overflow-hidden h-56 bg-gray-100">
-                        <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=500&q=80" alt="Agenda" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center space-x-2">
-                            <a href="produk.html#product-detail" class="bg-white text-gray-900 p-2.5 rounded-full hover:bg-blue-600 hover:text-white transition shadow-lg" title="Lihat Detail"><i class="fa-solid fa-eye"></i></a>
-                        </div>
-                    </div>
-                    <div class="p-5 flex flex-col flex-grow justify-between">
-                        <div>
-                            <div class="flex justify-between items-center text-xs text-gray-500 mb-1">
-                                <span class="font-semibold text-blue-600 uppercase tracking-wider">Stationery</span>
-                                <span><i class="fa-solid fa-star text-amber-400 mr-1"></i>4.8 (85+)</span>
-                            </div>
-                            <h3 class="font-bold text-gray-900 text-lg group-hover:text-blue-600 transition">Agenda & Notebook Kulit</h3>
-                            <p class="text-gray-500 text-xs mt-1.5 line-clamp-2">Buku agenda elegan dengan cover kulit sintetis, dilengkapi pengunci magnetik dan cetak emboss logo korporat.</p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
-                            <div>
-                                <span class="text-xs text-gray-400 block">Harga Mulai</span>
-                                <span class="text-blue-900 font-extrabold text-base">Rp 45.000</span>
-                            </div>
-                            <a href="pesan.html" class="bg-blue-600 text-white text-xs font-bold px-3.5 py-2 rounded-lg hover:bg-blue-700 transition shadow-sm">Detail & Pesan</a>
-                        </div>
-                    </div>
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden text-center py-24">
+                <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-5 text-3xl text-gray-400">
+                    <i class="fa-solid fa-box-open"></i>
                 </div>
-
-                <!-- Product Card 3 -->
-                <div class="product-card bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden flex flex-col group relative" data-category="tech">
-                    <div class="relative overflow-hidden h-56 bg-gray-100">
-                        <img src="https://images.unsplash.com/photo-1628744448840-55bdb2497bd4?auto=format&fit=crop&w=500&q=80" alt="Flashdisk" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center space-x-2">
-                            <a href="produk.html#product-detail" class="bg-white text-gray-900 p-2.5 rounded-full hover:bg-blue-600 hover:text-white transition shadow-lg" title="Lihat Detail"><i class="fa-solid fa-eye"></i></a>
-                        </div>
-                    </div>
-                    <div class="p-5 flex flex-col flex-grow justify-between">
-                        <div>
-                            <div class="flex justify-between items-center text-xs text-gray-500 mb-1">
-                                <span class="font-semibold text-blue-600 uppercase tracking-wider">Tech & Gadget</span>
-                                <span><i class="fa-solid fa-star text-amber-400 mr-1"></i>4.9 (95+)</span>
-                            </div>
-                            <h3 class="font-bold text-gray-900 text-lg group-hover:text-blue-600 transition">Flashdisk Kartu / Metal</h3>
-                            <p class="text-gray-500 text-xs mt-1.5 line-clamp-2">Flashdisk berkapasitas 16GB/32GB dengan chip original bergaransi. Cetak full color UV print dua sisi.</p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
-                            <div>
-                                <span class="text-xs text-gray-400 block">Harga Mulai</span>
-                                <span class="text-blue-900 font-extrabold text-base">Rp 35.000</span>
-                            </div>
-                            <a href="pesan.html" class="bg-blue-600 text-white text-xs font-bold px-3.5 py-2 rounded-lg hover:bg-blue-700 transition shadow-sm">Detail & Pesan</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product Card 4 -->
-                <div class="product-card bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden flex flex-col group relative" data-category="tech">
-                    <div class="absolute top-3 left-3 z-10 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">Garansi Resmi</div>
-                    <div class="relative overflow-hidden h-56 bg-gray-100">
-                        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=500&q=80" alt="Powerbank" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center space-x-2">
-                            <a href="produk.html#product-detail" class="bg-white text-gray-900 p-2.5 rounded-full hover:bg-blue-600 hover:text-white transition shadow-lg" title="Lihat Detail"><i class="fa-solid fa-eye"></i></a>
-                        </div>
-                    </div>
-                    <div class="p-5 flex flex-col flex-grow justify-between">
-                        <div>
-                            <div class="flex justify-between items-center text-xs text-gray-500 mb-1">
-                                <span class="font-semibold text-blue-600 uppercase tracking-wider">Tech & Gadget</span>
-                                <span><i class="fa-solid fa-star text-amber-400 mr-1"></i>5.0 (60+)</span>
-                            </div>
-                            <h3 class="font-bold text-gray-900 text-lg group-hover:text-blue-600 transition">Powerbank 10000mAh</h3>
-                            <p class="text-gray-500 text-xs mt-1.5 line-clamp-2">Powerbank fast charging slim design dengan permukaan siap cetak logo perusahaan. Dilengkapi perlindungan IC pintar.</p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
-                            <div>
-                                <span class="text-xs text-gray-400 block">Harga Mulai</span>
-                                <span class="text-blue-900 font-extrabold text-base">Rp 120.000</span>
-                            </div>
-                            <a href="pesan.html" class="bg-blue-600 text-white text-xs font-bold px-3.5 py-2 rounded-lg hover:bg-blue-700 transition shadow-sm">Detail & Pesan</a>
-                        </div>
-                    </div>
-                </div>
+                <h3 class="text-xl font-bold text-gray-700">Produk Tidak Ditemukan</h3>
+                <p class="text-gray-500 mt-2">Coba kata kunci atau kategori yang berbeda.</p>
+                <button onclick="resetFilter()" class="mt-6 bg-blue-600 text-white px-6 py-2.5 rounded-lg hover:bg-blue-700 transition font-semibold">
+                    Reset Filter
+                </button>
             </div>
+
         </div>
     </section>
 
-    <!-- SECTION 3: Detail Produk -->
-    <section id="product-detail" class="py-20 bg-white border-t border-gray-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav class="flex text-xs text-gray-500 mb-8 space-x-2">
-                <a href="index.html" class="hover:text-blue-600">Beranda</a>
-                <span>/</span>
-                <a href="produk.html" class="hover:text-blue-600">Katalog Produk</a>
-                <span>/</span>
-                <span class="text-gray-800 font-semibold">Tumbler Stainless Steel Custom (Model Smart LED)</span>
-            </nav>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-                <div class="space-y-4">
-                    <div class="bg-gray-100 rounded-2xl overflow-hidden border border-gray-200 shadow-sm relative group">
-                        <img id="main-product-img" src="https://images.unsplash.com/photo-1514517517853-e9dffc00c71e?auto=format&fit=crop&w=800&q=80" alt="Tumbler Detail" class="w-full h-96 md:h-[450px] object-cover">
-                        <span class="absolute top-4 left-4 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Spesifikasi Premium</span>
-                    </div>
-                    
-                    <div class="grid grid-cols-4 gap-3">
-                        <div onclick="document.getElementById('main-product-img').src=this.firstElementChild.src" class="cursor-pointer border-2 border-blue-600 rounded-xl overflow-hidden bg-gray-50 hover:opacity-80 transition h-20">
-                            <img src="https://images.unsplash.com/photo-1514517517853-e9dffc00c71e?auto=format&fit=crop&w=300&q=80" alt="Thumb" class="w-full h-full object-cover">
-                        </div>
-                        <div onclick="document.getElementById('main-product-img').src=this.firstElementChild.src" class="cursor-pointer border border-gray-200 rounded-xl overflow-hidden bg-gray-50 hover:border-blue-600 transition h-20">
-                            <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=300&q=80" alt="Thumb" class="w-full h-full object-cover">
-                        </div>
-                        <div onclick="document.getElementById('main-product-img').src=this.firstElementChild.src" class="cursor-pointer border border-gray-200 rounded-xl overflow-hidden bg-gray-50 hover:border-blue-600 transition h-20">
-                            <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=300&q=80" alt="Thumb" class="w-full h-full object-cover">
-                        </div>
-                        <div onclick="document.getElementById('main-product-img').src=this.firstElementChild.src" class="cursor-pointer border border-gray-200 rounded-xl overflow-hidden bg-gray-50 hover:border-blue-600 transition h-20">
-                            <img src="https://images.unsplash.com/photo-1628744448840-55bdb2497bd4?auto=format&fit=crop&w=300&q=80" alt="Thumb" class="w-full h-full object-cover">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="space-y-6">
-                    <div>
-                        <span class="text-xs font-bold text-blue-600 uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-md border border-blue-100">Kategori: Drinkware</span>
-                        <h1 class="text-3xl font-extrabold text-gray-900 mt-2">Tumbler Stainless Steel Custom (Smart LED Display)</h1>
-                        <div class="flex items-center space-x-3 mt-2">
-                            <div class="flex text-amber-400 text-sm">
-                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                            </div>
-                            <span class="text-xs text-gray-500 font-semibold">4.9 / 5.0 (148 Ulasan Korporasi)</span>
-                        </div>
-                    </div>
-
-                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
-                        <span class="text-xs text-gray-500 font-semibold block mb-2">Skema Harga Grosir / Jumlah Pesanan:</span>
-                        <div class="grid grid-cols-3 gap-2 text-center">
-                            <div class="bg-white p-2.5 rounded-lg border border-gray-200">
-                                <span class="text-xs text-gray-500 block">50 - 100 pcs</span>
-                                <span class="text-sm font-bold text-gray-800">Rp 65.000</span>
-                            </div>
-                            <div class="bg-blue-50 p-2.5 rounded-lg border border-blue-300 relative">
-                                <span class="absolute -top-2 right-1 bg-blue-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">Hemat</span>
-                                <span class="text-xs text-blue-900 font-semibold block">101 - 500 pcs</span>
-                                <span class="text-sm font-bold text-blue-900">Rp 58.000</span>
-                            </div>
-                            <div class="bg-white p-2.5 rounded-lg border border-gray-200">
-                                <span class="text-xs text-gray-500 block">&gt; 500 pcs</span>
-                                <span class="text-sm font-bold text-gray-800">Rp 50.000</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <p class="text-gray-600 text-sm leading-relaxed">
-                        Tumbler eksklusif berbahan Stainless Steel SUS 304 ganda yang mampu menjaga suhu minuman panas atau dingin hingga 12 jam. Dilengkapi indikator suhu digital sentuh pada bagian penutup. Sangat cocok untuk souvenir promosi perusahaan, hadiah seminar, atau paket welcoming kit karyawan baru.
-                    </p>
-
-                    <div class="space-y-4 pt-2">
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-gray-700 mb-2">Pilihan Warna Tumbler:</label>
-                            <div class="flex space-x-3">
-                                <button class="w-8 h-8 rounded-full bg-black ring-2 ring-offset-2 ring-blue-600" title="Hitam Matte"></button>
-                                <button class="w-8 h-8 rounded-full bg-blue-900 hover:scale-105 transition" title="Navy Blue"></button>
-                                <button class="w-8 h-8 rounded-full bg-gray-300 hover:scale-105 transition" title="Silver Stainless"></button>
-                                <button class="w-8 h-8 rounded-full bg-red-800 hover:scale-105 transition" title="Maroon"></button>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-gray-700 mb-2">Metode Cetak Logo:</label>
-                            <div class="grid grid-cols-3 gap-2">
-                                <label class="border border-blue-600 bg-blue-50 text-blue-900 text-xs font-semibold py-2 px-3 rounded-lg text-center cursor-pointer">Laser Engraving</label>
-                                <label class="border border-gray-200 text-gray-700 text-xs font-medium py-2 px-3 rounded-lg text-center cursor-pointer hover:border-gray-300">Cetak UV Color</label>
-                                <label class="border border-gray-200 text-gray-700 text-xs font-medium py-2 px-3 rounded-lg text-center cursor-pointer hover:border-gray-300">Sablon 1-2 Warna</label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="pt-2">
-                        <h4 class="text-xs font-bold uppercase text-gray-700 mb-2">Spesifikasi Teknis:</h4>
-                        <table class="w-full text-xs text-left text-gray-600 border border-gray-200 rounded-lg overflow-hidden">
-                            <tbody>
-                                <tr class="border-b bg-gray-50"><td class="py-2 px-3 font-semibold text-gray-700 w-1/3">Kapasitas</td><td class="py-2 px-3">500 ml</td></tr>
-                                <tr class="border-b"><td class="py-2 px-3 font-semibold text-gray-700">Material Body</td><td class="py-2 px-3">Double Wall Stainless Steel SUS 304 (BPA Free)</td></tr>
-                                <tr class="border-b bg-gray-50"><td class="py-2 px-3 font-semibold text-gray-700">Ketahanan Suhu</td><td class="py-2 px-3">Panas/Dingin hingga 12 jam</td></tr>
-                                <tr><td class="py-2 px-3 font-semibold text-gray-700">Estimasi Pengerjaan</td><td class="py-2 px-3">3 - 7 Hari Kerja (Sesuai kuantitas)</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row gap-3 pt-4">
-                        <a href="https://wa.me/6281234567890?text=Halo%20SouvenirKu,%20saya%20ingin%20minta%20penawaran%20dan%20mockup%20untuk%20Tumbler%20Stainless%20Custom." target="_blank" class="flex-1 bg-emerald-600 text-white font-bold py-3.5 px-6 rounded-xl hover:bg-emerald-700 transition flex items-center justify-center space-x-2 shadow-md">
-                            <i class="fa-brands fa-whatsapp text-lg"></i>
-                            <span>Minta Penawaran via WA</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 4: Konversi & Keunggulan -->
+    <!-- ===== JAMINAN LAYANAN ===== -->
     <section class="py-20 bg-blue-900 text-white relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-16">
@@ -351,7 +230,6 @@
                 <h2 class="text-3xl md:text-4xl font-extrabold mt-3">Mengapa Pesan Merchandise di SouvenirKu Tanpa Ragu?</h2>
                 <p class="text-blue-200 mt-2 text-sm md:text-base">Fasilitas khusus yang kami rancang untuk mempermudah proses pengadaan souvenir di perusahaan Anda.</p>
             </div>
-
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 hover:bg-white/15 transition space-y-4">
                     <div class="w-12 h-12 bg-blue-600 text-white rounded-xl flex items-center justify-center text-2xl shadow-md"><i class="fa-solid fa-palette"></i></div>
@@ -371,20 +249,18 @@
                 <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 hover:bg-white/15 transition space-y-4">
                     <div class="w-12 h-12 bg-blue-600 text-white rounded-xl flex items-center justify-center text-2xl shadow-md"><i class="fa-solid fa-file-invoice-dollar"></i></div>
                     <h3 class="font-bold text-xl text-white">Legalitas & Faktur Pajak</h3>
-                    <p class="text-blue-100 text-sm leading-relaxed">Perusahaan berbadan hukum resmi siap melayani transaksi korporat, BUMN, serta instansi pemerintah (Faktur Pajak).</p>
+                    <p class="text-blue-100 text-sm leading-relaxed">Perusahaan berbadan hukum resmi siap melayani transaksi korporat, BUMN, serta instansi pemerintah (E-Faktur).</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer Utama -->
+    <!-- ===== FOOTER ===== -->
     <footer class="bg-gray-900 text-gray-400 py-12 text-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
                 <div class="flex items-center space-x-2 mb-4">
-                    <div class="bg-blue-600 text-white p-1.5 rounded-lg text-lg font-bold">
-                        <i class="fa-solid fa-briefcase"></i>
-                    </div>
+                    <div class="bg-blue-600 text-white p-1.5 rounded-lg text-lg font-bold"><i class="fa-solid fa-briefcase"></i></div>
                     <span class="text-xl font-extrabold text-white">Souvenir<span class="text-blue-500">Ku</span></span>
                 </div>
                 <p>Pusat pembuatan souvenir kantor, merchandise perusahaan, dan seminar kit profesional terpercaya di Indonesia.</p>
@@ -392,18 +268,18 @@
             <div>
                 <h4 class="text-white font-bold mb-4">Tautan Cepat</h4>
                 <ul class="space-y-2">
-                    <li><a href="index.html" class="hover:text-white transition">Beranda</a></li>
+                    <li><a href="index.html"   class="hover:text-white transition">Beranda</a></li>
                     <li><a href="tentang.html" class="hover:text-white transition">Tentang Kami</a></li>
-                    <li><a href="produk.html" class="hover:text-white transition">Produk</a></li>
-                    <li><a href="blog.html" class="hover:text-white transition">Blog</a></li>
-                    <li><a href="pesan.html" class="hover:text-white transition">Kirimkan Pesan</a></li>
+                    <li><a href="produk.html"  class="hover:text-white transition">Produk</a></li>
+                    <li><a href="blog.html"    class="hover:text-white transition">Blog</a></li>
+                    <li><a href="pesan.html"   class="hover:text-white transition">Kirimkan Pesan</a></li>
                 </ul>
             </div>
             <div>
                 <h4 class="text-white font-bold mb-4">Hubungi Kami</h4>
-                <p class="mb-2"><i class="fa-solid fa-location-dot mr-2"></i> Jl. Sudirman No. 45, Jakarta Selatan</p>
-                <p class="mb-2"><i class="fa-solid fa-phone mr-2"></i> +62 812-3456-7890</p>
-                <p><i class="fa-solid fa-envelope mr-2"></i> info@souvenirkantor.com</p>
+                <p class="mb-2"><i class="fa-solid fa-location-dot mr-2 text-blue-400"></i>Jl. Sudirman No. 45, Jakarta Selatan</p>
+                <p class="mb-2"><i class="fa-solid fa-phone mr-2 text-blue-400"></i>+62 812-3456-7890</p>
+                <p><i class="fa-solid fa-envelope mr-2 text-blue-400"></i>info@souvenirkantor.com</p>
             </div>
         </div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-gray-800 mt-8 pt-8 text-center text-xs">
@@ -411,80 +287,810 @@
         </div>
     </footer>
 
-    <!-- Floating Action Buttons -->
-    <div id="fab-container" class="fixed bottom-6 right-6 z-50 flex flex-col-reverse items-center space-y-3 space-y-reverse transition-all duration-300">
-        <a id="wa-btn" href="https://wa.me/6281234567890?text=Halo%20SouvenirKu,%20saya%20tertarik%20untuk%20memesan%20souvenir." target="_blank" class="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-110 transition duration-300" title="Hubungi WhatsApp">
-            <i class="fa-brands fa-whatsapp"></i>
-        </a>
-        <button id="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-12 h-12 bg-[#529E85] text-white rounded-full flex items-center justify-center text-xl shadow-lg hover:scale-110 transition-all duration-300 opacity-0 invisible translate-y-4" title="Kembali ke Atas">
+    <!-- ===== FAB ===== -->
+    <div id="fab-container" class="fixed bottom-6 right-4 sm:right-6 z-50 flex flex-col items-end gap-3">
+        <button id="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+                title="Kembali ke Atas"
+                class="w-11 h-11 bg-gray-700 text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all duration-300 opacity-0 invisible translate-y-4">
             <i class="fa-solid fa-arrow-up"></i>
         </button>
+        <a id="wa-btn"
+           href="https://wa.me/6281234567890?text=Halo%20SouvenirKu%2C%20saya%20melihat%20katalog%20produk%20Anda%20dan%20ingin%20konsultasi%20lebih%20lanjut."
+           target="_blank" rel="noopener" title="Chat WhatsApp"
+           class="flex items-center gap-2 bg-[#25D366] text-white pl-4 pr-5 h-14 rounded-full shadow-xl hover:scale-105 active:scale-95 transition duration-300">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+            <span class="hidden sm:inline text-sm font-bold">Chat WA</span>
+        </a>
+    </div>
+
+    <!-- ===== QUICK VIEW MODAL ===== -->
+    <div id="quickview-modal" class="modal-hidden fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6">
+        <!-- Backdrop -->
+        <div id="quickview-backdrop" class="absolute inset-0 bg-gray-900/70 backdrop-blur-sm"></div>
+
+        <!-- Panel -->
+        <div id="quickview-panel" class="relative bg-white w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl shadow-2xl">
+            <!-- Close Button -->
+            <button id="quickview-close" title="Tutup" aria-label="Tutup"
+                    class="sticky top-3 float-right mr-3 z-20 w-9 h-9 bg-white/90 hover:bg-red-500 hover:text-white text-gray-500 rounded-full flex items-center justify-center shadow-md transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="p-5 sm:p-8 pt-14 sm:pt-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+
+                    <!-- Image Gallery -->
+                    <div class="space-y-4">
+                        <div class="bg-gray-100 rounded-2xl overflow-hidden border border-gray-200 shadow-sm relative">
+                            <img id="qv-main-img" src="" alt="" width="800" height="600"
+                                 class="w-full h-72 sm:h-96 object-cover transition duration-300">
+                            <span id="qv-spec-badge" class="absolute top-4 left-4 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Spesifikasi Premium</span>
+                        </div>
+                        <div id="qv-thumbs" class="grid grid-cols-4 gap-3"></div>
+                    </div>
+
+                    <!-- Product Info -->
+                    <div class="space-y-6">
+                        <div>
+                            <span id="qv-category" class="text-xs font-bold text-blue-600 uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-md border border-blue-100">Kategori</span>
+                            <h1 id="qv-title" class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3"></h1>
+                            <div class="flex items-center space-x-3 mt-2">
+                                <div class="flex text-amber-400 text-sm">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span id="qv-rating" class="text-xs text-gray-500 font-semibold"></span>
+                            </div>
+                        </div>
+
+                        <!-- Pricing Table -->
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <span class="text-xs text-gray-500 font-semibold block mb-3">📦 Skema Harga Grosir / Jumlah Pesanan:</span>
+                            <div id="qv-pricing" class="grid grid-cols-3 gap-2 text-center"></div>
+                            <p class="text-xs text-gray-400 mt-2 text-center">* Harga sudah termasuk cetak logo 1 sisi. Hubungi kami untuk penawaran khusus.</p>
+                        </div>
+
+                        <p id="qv-desc" class="text-gray-600 text-sm leading-relaxed"></p>
+
+                        <!-- Options -->
+                        <div class="space-y-5 pt-1">
+                            <!-- Color Picker -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-gray-700 mb-2.5">Pilihan Warna / Cetak:</label>
+                                <div id="qv-colors" class="flex space-x-3 flex-wrap gap-y-2"></div>
+                                <p id="qv-color-label" class="text-xs text-gray-500 mt-2"><i class="fa-solid fa-palette mr-1"></i>Warna dipilih: <span class="font-semibold text-gray-700">-</span></p>
+                            </div>
+
+                            <!-- Print Method -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-gray-700 mb-2.5">Metode Cetak Logo:</label>
+                                <div id="qv-print-methods" class="grid grid-cols-3 gap-2"></div>
+                            </div>
+                        </div>
+
+                        <!-- Spec Table -->
+                        <div>
+                            <h4 class="text-xs font-bold uppercase text-gray-700 mb-2">Spesifikasi Teknis:</h4>
+                            <table class="w-full text-xs text-left text-gray-600 border border-gray-200 rounded-xl overflow-hidden">
+                                <tbody id="qv-specs"></tbody>
+                            </table>
+                        </div>
+
+                        <!-- CTA Buttons -->
+                        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                            <a id="qv-wa-btn" href="#" target="_blank" rel="noopener"
+                               class="flex-1 bg-emerald-600 text-white font-bold py-3.5 px-6 rounded-xl hover:bg-emerald-700 active:scale-95 transition flex items-center justify-center space-x-2 shadow-md">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Pesan via WhatsApp</span>
+                            </a>
+                            <a id="qv-form-btn" href="#"
+                               class="flex-1 bg-blue-600 text-white font-bold py-3.5 px-6 rounded-xl hover:bg-blue-700 active:scale-95 transition flex items-center justify-center space-x-2 shadow-md">
+                                <i class="fa-solid fa-paper-plane text-lg"></i>
+                                <span>Formulir Pesan</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
-        const btn = document.getElementById('menu-btn');
-        const menu = document.getElementById('mobile-menu');
-        btn.addEventListener('click', () => {
-            menu.classList.toggle('hidden');
-        });
+    // =====================================================================
+    // ===== DATA PRODUK (sumber tunggal untuk grid & modal quick view) =====
+    // =====================================================================
+    var PRODUCTS = [
+        // ---------------- DRINKWARE ----------------
+        {
+            id: 'tumbler-led', category: 'drinkware', categoryLabel: 'Drinkware',
+            name: 'Tumbler Smart LED Custom', badge: 'Best Seller', badgeColor: 'bg-red-500',
+            rating: 4.9, reviews: 148, price: 75000, priceLabel: 'Harga Mulai',
+            image: 'https://images.unsplash.com/photo-1514517517853-e9dffc00c71e?auto=format&fit=crop&w=500&q=80',
+            shortDesc: 'Tumbler vakum stainless dengan indikator suhu digital LED, laser engraving logo.',
+            longDesc: 'Tumbler eksklusif berbahan Stainless Steel SUS 304 ganda yang mampu menjaga suhu minuman panas atau dingin hingga 12 jam. Dilengkapi indikator suhu digital sentuh (Smart LED) pada bagian penutup. Sangat cocok untuk souvenir promosi perusahaan, hadiah seminar, atau paket welcoming kit karyawan baru.',
+            colors: [
+                {name:'Hitam Matte', hex:'#111827'}, {name:'Navy Blue', hex:'#1e3a8a'},
+                {name:'Silver Stainless', hex:'#cbd5e1'}, {name:'Maroon', hex:'#7f1d1d'}, {name:'Forest Green', hex:'#065f46'}
+            ],
+            printMethods: ['Laser Engraving', 'Cetak UV Color', 'Sablon 1-2 Warna'],
+            specs: { 'Kapasitas':'500 ml', 'Material Body':'Double Wall Stainless Steel SUS 304 (BPA Free)', 'Ketahanan Suhu':'Panas/Dingin hingga 12 jam', 'Fitur Tambahan':'Indikator suhu digital LED', 'Est. Pengerjaan':'3 – 7 Hari Kerja (sesuai kuantitas)' }
+        },
+        {
+            id: 'botol-infuser', category: 'drinkware', categoryLabel: 'Drinkware',
+            name: 'Botol Minum Infuser Custom', badge: null, badgeColor: '',
+            rating: 4.7, reviews: 80, price: 35000, priceLabel: 'Harga Mulai',
+            image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=500&q=80',
+            shortDesc: 'Botol minum BPA-Free tritan 700ml dengan saringan buah infuser, sablon logo full color.',
+            longDesc: 'Botol minum tritan bening bebas BPA berkapasitas 700ml, dilengkapi tabung saringan buah (infuser) di bagian tengah untuk minuman rasa alami. Ringan dan mudah dibawa, cocok sebagai souvenir gaya hidup sehat untuk karyawan maupun klien perusahaan.',
+            colors: [
+                {name:'Bening', hex:'#e5e7eb'}, {name:'Biru Muda', hex:'#93c5fd'},
+                {name:'Hijau Mint', hex:'#6ee7b7'}, {name:'Pink', hex:'#f9a8d4'}
+            ],
+            printMethods: ['Sablon Full Color', 'Cetak UV Color', 'Stiker Custom'],
+            specs: { 'Kapasitas':'700 ml', 'Material Body':'Tritan Plastik Bening (BPA Free)', 'Fitur Tambahan':'Tabung infuser buah lepas-pasang', 'Berat':'± 150 gram', 'Est. Pengerjaan':'3 – 5 Hari Kerja' }
+        },
+        {
+            id: 'mug-keramik', category: 'drinkware', categoryLabel: 'Drinkware',
+            name: 'Mug Keramik Custom', badge: 'Populer', badgeColor: 'bg-blue-600',
+            rating: 4.8, reviews: 165, price: 28000, priceLabel: 'Harga Mulai',
+            image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=500&q=80',
+            shortDesc: 'Mug keramik glossy 11oz, cetak logo full color sablon digital, cocok untuk gift set.',
+            longDesc: 'Mug keramik berkualitas food-grade dengan lapisan glossy, memberikan hasil cetak logo full color yang tajam dan tahan lama meski dicuci berulang kali. Pilihan klasik untuk souvenir kantor, hadiah ulang tahun perusahaan, atau paket gift set kombinasi.',
+            colors: [
+                {name:'Putih', hex:'#f9fafb'}, {name:'Hitam', hex:'#111827'},
+                {name:'Merah', hex:'#b91c1c'}, {name:'Dalam Warna (Two Tone)', hex:'#1e3a8a'}
+            ],
+            printMethods: ['Sablon Digital Full Color', 'Cetak UV Color', 'Sublimasi'],
+            specs: { 'Kapasitas':'325 ml (11 oz)', 'Material Body':'Keramik Food Grade', 'Fitur Tambahan':'Aman microwave & dishwasher', 'Berat':'± 300 gram', 'Est. Pengerjaan':'4 – 6 Hari Kerja' }
+        },
+        {
+            id: 'vacuum-flask', category: 'drinkware', categoryLabel: 'Drinkware',
+            name: 'Vacuum Flask Set Custom', badge: 'Premium', badgeColor: 'bg-amber-500',
+            rating: 4.9, reviews: 52, price: 110000, priceLabel: 'Harga Mulai',
+            image: 'https://images.unsplash.com/photo-1628744448840-55bdb2497bd4?auto=format&fit=crop&w=500&q=80',
+            shortDesc: 'Set termos vakum 1L lengkap dengan 2 cangkir kecil, laser engraving logo, kemasan box eksklusif.',
+            longDesc: 'Vacuum flask set premium berisi 1 termos utama kapasitas 1 Liter dan 2 cangkir kecil pelengkap, dikemas dalam gift box eksklusif. Ideal untuk hadiah korporat kelas atas, penghargaan karyawan, atau parcel akhir tahun perusahaan.',
+            colors: [
+                {name:'Silver Stainless', hex:'#cbd5e1'}, {name:'Hitam Matte', hex:'#111827'}, {name:'Rose Gold', hex:'#eab08d'}
+            ],
+            printMethods: ['Laser Engraving', 'Cetak UV Color'],
+            specs: { 'Kapasitas':'1000 ml (set + 2 cangkir)', 'Material Body':'Stainless Steel Vacuum Double Wall', 'Ketahanan Suhu':'Panas/Dingin hingga 24 jam', 'Kemasan':'Gift Box Eksklusif', 'Est. Pengerjaan':'5 – 8 Hari Kerja' }
+        },
 
-        const navContainer = document.getElementById('desktop-menu');
-        const navItems = navContainer.querySelectorAll('.nav-item');
-        const indicator = document.getElementById('nav-indicator');
+        // ---------------- STATIONERY ----------------
+        {
+            id: 'agenda-kulit', category: 'stationery', categoryLabel: 'Stationery',
+            name: 'Agenda Kulit Premium Custom', badge: 'Populer', badgeColor: 'bg-blue-600',
+            rating: 4.8, reviews: 85, price: 45000, priceLabel: 'Harga Mulai',
+            image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=500&q=80',
+            shortDesc: 'Buku agenda elegan dengan cover kulit sintetis, pengunci magnetik, cetak emboss logo korporat.',
+            longDesc: 'Agenda kulit premium dengan cover kulit sintetis bertekstur elegan, dilengkapi pengunci magnetik dan slot kartu di bagian dalam. Cetak emboss logo memberi kesan profesional, cocok untuk gift set eksekutif, seminar, dan onboarding kit karyawan baru.',
+            colors: [
+                {name:'Hitam', hex:'#1f2937'}, {name:'Coklat Tan', hex:'#92400e'},
+                {name:'Navy', hex:'#1e3a8a'}, {name:'Maroon', hex:'#7f1d1d'}
+            ],
+            printMethods: ['Emboss / Debos', 'Hot Print Foil', 'Sablon Logo'],
+            specs: { 'Ukuran':'A5 (14.8 x 21 cm)', 'Material Cover':'Kulit Sintetis (PU Leather)', 'Isi':'Kertas HVS 100 lembar bergaris', 'Fitur Tambahan':'Pengunci magnetik & slot kartu', 'Est. Pengerjaan':'4 – 7 Hari Kerja' }
+        },
+        {
+            id: 'pulpen-metal', category: 'stationery', categoryLabel: 'Stationery',
+            name: 'Pulpen Metal Custom Eksklusif', badge: null, badgeColor: '',
+            rating: 4.6, reviews: 200, price: 18000, priceLabel: 'Harga Mulai',
+            image: 'https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=500&q=80',
+            shortDesc: 'Pulpen metal premium dengan barrel aluminum, tersedia 5 pilihan warna, laser engraving logo.',
+            longDesc: 'Pulpen metal dengan bodi aluminum solid dan mekanisme klik yang halus, memberikan kesan mewah saat digenggam. Laser engraving menghasilkan cetakan logo presisi dan tahan lama. Cocok sebagai souvenir massal maupun hadiah eksekutif.',
+            colors: [
+                {name:'Silver', hex:'#9ca3af'}, {name:'Hitam', hex:'#111827'},
+                {name:'Gold', hex:'#ca8a04'}, {name:'Navy', hex:'#1e3a8a'}, {name:'Rose Gold', hex:'#eab08d'}
+            ],
+            printMethods: ['Laser Engraving', 'Cetak UV Color'],
+            specs: { 'Material Body':'Aluminum Metal Solid', 'Jenis Tinta':'Ballpoint Hitam / Biru', 'Mekanisme':'Klik / Twist', 'Kemasan':'Box Individual', 'Est. Pengerjaan':'3 – 5 Hari Kerja' }
+        },
+        {
+            id: 'hardcover-notebook', category: 'stationery', categoryLabel: 'Stationery',
+            name: 'Hardcover Notebook Custom', badge: 'Baru', badgeColor: 'bg-emerald-600',
+            rating: 4.7, reviews: 64, price: 32000, priceLabel: 'Harga Mulai',
+            image: 'https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=500&q=80',
+            shortDesc: 'Notebook hardcover A5 dengan elastic band & bookmark ribbon, cetak logo hot print foil.',
+            longDesc: 'Notebook bersampul keras (hardcover) dengan elastic band penutup dan bookmark ribbon, isi kertas dot grid berkualitas tinggi bebas bleed. Desain minimalis yang cocok untuk seminar kit, goodie bag pelatihan, atau merchandise brand lifestyle.',
+            colors: [
+                {name:'Hitam', hex:'#111827'}, {name:'Krem', hex:'#e7dfc6'},
+                {name:'Navy', hex:'#1e3a8a'}, {name:'Dusty Pink', hex:'#e6b8b8'}
+            ],
+            printMethods: ['Hot Print Foil', 'Emboss / Debos', 'Sablon Logo'],
+            specs: { 'Ukuran':'A5 (14.8 x 21 cm)', 'Material Cover':'Hardcover Linen Texture', 'Isi':'80 lembar dot grid 100gsm', 'Fitur Tambahan':'Elastic band & bookmark ribbon', 'Est. Pengerjaan':'4 – 6 Hari Kerja' }
+        },
+        {
+            id: 'memo-pad-set', category: 'stationery', categoryLabel: 'Stationery',
+            name: 'Memo Pad Set Custom', badge: null, badgeColor: '',
+            rating: 4.5, reviews: 40, price: 15000, priceLabel: 'Harga Mulai',
+            image: 'https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=500&q=80',
+            shortDesc: 'Set memo pad & sticky notes dalam holder akrilik, cetak logo full color di setiap lembar.',
+            longDesc: 'Set memo pad berisi kertas lembar lepas dan sticky notes dalam satu holder akrilik yang rapi di atas meja kerja. Setiap lembar memo dapat dicetak logo perusahaan, cocok sebagai souvenir fungsional harian untuk karyawan maupun mitra bisnis.',
+            colors: [
+                {name:'Bening (Akrilik Clear)', hex:'#e5e7eb'}, {name:'Hitam Frosted', hex:'#374151'}
+            ],
+            printMethods: ['Cetak Full Color per Lembar', 'Sablon Holder'],
+            specs: { 'Isi':'1 Holder + 4 Pad Memo (@50 lembar)', 'Material Holder':'Akrilik', 'Ukuran Memo':'9 x 9 cm', 'Kemasan':'Shrink Wrap', 'Est. Pengerjaan':'3 – 5 Hari Kerja' }
+        },
 
-        let activeItem = Array.from(navItems).find(item => item.classList.contains('font-bold') || item.classList.contains('text-blue-600')) || navItems[0];
+        // ---------------- TECH & GADGET ----------------
+        {
+            id: 'flashdisk-kartu', category: 'tech', categoryLabel: 'Tech & Gadget',
+            name: 'Flashdisk Kartu / Metal Custom', badge: null, badgeColor: '',
+            rating: 4.9, reviews: 95, price: 35000, priceLabel: 'Harga Mulai',
+            image: 'https://images.unsplash.com/photo-1628744448840-55bdb2497bd4?auto=format&fit=crop&w=500&q=80',
+            shortDesc: 'Flashdisk 16GB/32GB chip original bergaransi, cetak full color UV print dua sisi.',
+            longDesc: 'Flashdisk model kartu tipis menyerupai kartu ATM dengan chip memori original bergaransi resmi. Cetak UV print full color di kedua sisi membuat logo dan desain perusahaan tampil maksimal. Ringan dan praktis dibawa di dompet.',
+            colors: [
+                {name:'Putih', hex:'#f9fafb'}, {name:'Hitam', hex:'#111827'}, {name:'Silver', hex:'#9ca3af'}
+            ],
+            printMethods: ['Cetak UV Color Dua Sisi', 'Sablon Logo'],
+            specs: { 'Kapasitas':'16GB / 32GB (opsional)', 'Konektor':'USB 2.0 Type-A', 'Material Body':'PVC Kartu / Metal', 'Garansi':'1 Tahun Resmi', 'Est. Pengerjaan':'4 – 7 Hari Kerja' }
+        },
+        {
+            id: 'powerbank-slim', category: 'tech', categoryLabel: 'Tech & Gadget',
+            name: 'Powerbank 10000mAh Slim Custom', badge: 'Garansi Resmi', badgeColor: 'bg-emerald-600',
+            rating: 5.0, reviews: 60, price: 120000, priceLabel: 'Harga Mulai',
+            image: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=500&q=80',
+            shortDesc: 'Powerbank fast charging slim design, siap cetak logo perusahaan, perlindungan IC pintar.',
+            longDesc: 'Powerbank berkapasitas 10000mAh dengan desain slim dan bobot ringan, mendukung fast charging serta dilengkapi IC pintar untuk perlindungan arus dan suhu berlebih. Area cetak logo yang luas membuat identitas brand semakin menonjol.',
+            colors: [
+                {name:'Hitam', hex:'#111827'}, {name:'Putih', hex:'#f3f4f6'}, {name:'Navy', hex:'#1e3a8a'}
+            ],
+            printMethods: ['Cetak UV Color', 'Sablon Logo'],
+            specs: { 'Kapasitas':'10.000 mAh', 'Output':'Fast Charging 2.1A Dual USB', 'Material Body':'ABS + PC Anti Gores', 'Garansi':'1 Tahun Resmi', 'Est. Pengerjaan':'5 – 8 Hari Kerja' }
+        },
+        {
+            id: 'wireless-charger', category: 'tech', categoryLabel: 'Tech & Gadget',
+            name: 'Wireless Charger Custom', badge: 'Baru', badgeColor: 'bg-emerald-600',
+            rating: 4.8, reviews: 38, price: 95000, priceLabel: 'Harga Mulai',
+            image: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=500&q=80',
+            shortDesc: 'Charger wireless 10W dengan permukaan cetak logo full color, kompatibel semua HP support Qi.',
+            longDesc: 'Wireless charger pad dengan daya output 10W, kompatibel dengan seluruh perangkat yang mendukung teknologi Qi charging. Permukaan datar yang luas menjadi area cetak logo ideal, cocok sebagai hadiah gadget modern untuk klien maupun karyawan.',
+            colors: [
+                {name:'Hitam', hex:'#111827'}, {name:'Putih', hex:'#f3f4f6'}
+            ],
+            printMethods: ['Cetak UV Color', 'Sablon Logo'],
+            specs: { 'Daya Output':'10W Fast Wireless Charging', 'Kompatibilitas':'Semua perangkat support Qi', 'Material Body':'ABS Premium', 'Kabel':'USB-C (termasuk dalam paket)', 'Est. Pengerjaan':'5 – 7 Hari Kerja' }
+        },
+        {
+            id: 'speaker-mini', category: 'tech', categoryLabel: 'Tech & Gadget',
+            name: 'Bluetooth Speaker Mini Custom', badge: 'Populer', badgeColor: 'bg-blue-600',
+            rating: 4.7, reviews: 72, price: 85000, priceLabel: 'Harga Mulai',
+            image: 'https://images.unsplash.com/photo-1628744448840-55bdb2497bd4?auto=format&fit=crop&w=500&q=80',
+            shortDesc: 'Speaker bluetooth portable dengan suara jernih, area cetak logo pada bodi silikon.',
+            longDesc: 'Speaker bluetooth mini yang ringkas dan mudah dibawa bepergian, memberikan kualitas suara jernih untuk kebutuhan sehari-hari. Bodi berlapis silikon lembut menjadi kanvas ideal untuk cetak logo perusahaan dengan warna yang tahan lama.',
+            colors: [
+                {name:'Hitam', hex:'#111827'}, {name:'Merah', hex:'#b91c1c'}, {name:'Navy', hex:'#1e3a8a'}, {name:'Abu-abu', hex:'#6b7280'}
+            ],
+            printMethods: ['Cetak UV Color', 'Sablon Logo'],
+            specs: { 'Konektivitas':'Bluetooth 5.0', 'Baterai':'Hingga 4 jam pemakaian', 'Material Body':'Silikon + ABS', 'Kelengkapan':'Kabel Charging Micro USB', 'Est. Pengerjaan':'5 – 8 Hari Kerja' }
+        },
 
-        function setIndicatorPosition(el) {
-            indicator.style.width = `${el.offsetWidth}px`;
-            indicator.style.left = `${el.offsetLeft}px`;
+        // ---------------- SEMINAR KIT ----------------
+        {
+            id: 'seminar-standard', category: 'seminar', categoryLabel: 'Seminar Kit',
+            name: 'Seminar Kit Paket Standard', badge: 'Paket Hemat', badgeColor: 'bg-purple-600',
+            rating: 4.9, reviews: 75, price: 65000, priceLabel: 'Harga Paket/set',
+            image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=500&q=80',
+            shortDesc: 'Paket hemat: Tote bag kanvas, notebook, pulpen, & lanyard. Semua custom logo perusahaan.',
+            longDesc: 'Paket seminar kit standard berisi kombinasi tote bag kanvas, notebook, pulpen, dan lanyard — kebutuhan dasar peserta seminar atau training dengan harga paling ekonomis. Semua item dapat dicetak logo perusahaan secara seragam.',
+            colors: [
+                {name:'Navy', hex:'#1e3a8a'}, {name:'Hitam', hex:'#111827'}, {name:'Krem', hex:'#e7dfc6'}
+            ],
+            printMethods: ['Sablon Logo', 'Cetak UV Color'],
+            specs: { 'Isi Paket':'Tote Bag + Notebook + Pulpen + Lanyard', 'Target Penggunaan':'Seminar / Training / Workshop', 'Minimal Order':'50 set', 'Kemasan':'Dikemas dalam tote bag', 'Est. Pengerjaan':'6 – 10 Hari Kerja' }
+        },
+        {
+            id: 'seminar-executive', category: 'seminar', categoryLabel: 'Seminar Kit',
+            name: 'Seminar Kit Paket Executive', badge: 'Populer', badgeColor: 'bg-blue-600',
+            rating: 4.9, reviews: 58, price: 95000, priceLabel: 'Harga Paket/set',
+            image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=500&q=80',
+            shortDesc: 'Paket lengkap: Tote bag, agenda, pulpen metal, lanyard, & memo pad. Custom logo perusahaan.',
+            longDesc: 'Paket seminar kit executive melengkapi kebutuhan peserta dengan kualitas menengah-atas: tote bag kanvas tebal, agenda, pulpen metal, lanyard premium, dan memo pad. Cocok untuk konferensi korporat, rapat tahunan, atau acara pelatihan manajemen.',
+            colors: [
+                {name:'Navy', hex:'#1e3a8a'}, {name:'Hitam', hex:'#111827'}, {name:'Maroon', hex:'#7f1d1d'}
+            ],
+            printMethods: ['Sablon Logo', 'Emboss / Debos', 'Cetak UV Color'],
+            specs: { 'Isi Paket':'Tote Bag + Agenda + Pulpen Metal + Lanyard + Memo Pad', 'Target Penggunaan':'Konferensi / Rapat Tahunan', 'Minimal Order':'50 set', 'Kemasan':'Dikemas dalam tote bag', 'Est. Pengerjaan':'7 – 10 Hari Kerja' }
+        },
+        {
+            id: 'seminar-exclusive', category: 'seminar', categoryLabel: 'Seminar Kit',
+            name: 'Seminar Kit Paket Exclusive Leather', badge: 'Premium', badgeColor: 'bg-amber-500',
+            rating: 5.0, reviews: 31, price: 165000, priceLabel: 'Harga Paket/set',
+            image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=500&q=80',
+            shortDesc: 'Paket kelas atas: Tas kulit sintetis, agenda kulit, pulpen metal, tumbler & flashdisk kartu.',
+            longDesc: 'Paket seminar kit exclusive leather menghadirkan pengalaman unboxing kelas atas dengan tas berbahan kulit sintetis premium, agenda kulit, pulpen metal, tumbler, dan flashdisk kartu — seluruhnya dikemas dalam satu gift box eksklusif. Ideal untuk tamu VIP, event peluncuran produk, atau penghargaan tahunan.',
+            colors: [
+                {name:'Hitam', hex:'#1f2937'}, {name:'Coklat Tan', hex:'#92400e'}
+            ],
+            printMethods: ['Emboss / Debos', 'Laser Engraving', 'Hot Print Foil'],
+            specs: { 'Isi Paket':'Tas Kulit + Agenda Kulit + Pulpen Metal + Tumbler + Flashdisk', 'Target Penggunaan':'Tamu VIP / Peluncuran Produk', 'Minimal Order':'25 set', 'Kemasan':'Gift Box Eksklusif', 'Est. Pengerjaan':'10 – 14 Hari Kerja' }
+        },
+
+        // ---------------- APPAREL ----------------
+        {
+            id: 'polo-lacoste', category: 'apparel', categoryLabel: 'Apparel',
+            name: 'Polo Shirt Lacoste Korporat Custom', badge: 'MOQ 24 pcs', badgeColor: 'bg-orange-500',
+            rating: 4.8, reviews: 55, price: 85000, priceLabel: 'Harga Mulai',
+            image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=500&q=80',
+            shortDesc: 'Polo shirt lacoste premium, bordir logo presisi, tersedia 10 pilihan warna, ukuran S–5XL.',
+            longDesc: 'Polo shirt berbahan lacoste premium yang adem dan tidak mudah kusut, dengan hasil bordir logo yang presisi dan rapi. Tersedia dalam 10 pilihan warna dan rentang ukuran lengkap S sampai 5XL, cocok untuk seragam kantor maupun merchandise event.',
+            colors: [
+                {name:'Putih', hex:'#f9fafb'}, {name:'Navy', hex:'#1e3a8a'}, {name:'Hitam', hex:'#111827'},
+                {name:'Maroon', hex:'#7f1d1d'}, {name:'Abu-abu', hex:'#6b7280'}
+            ],
+            printMethods: ['Bordir Logo', 'DTF Print', 'Sablon Plastisol'],
+            specs: { 'Material':'Lacoste Cotton Pique (Adem, tidak kusut)', 'Ukuran':'S – 5XL', 'Metode Cetak Utama':'Bordir Komputer Presisi', 'Minimal Order':'24 pcs', 'Est. Pengerjaan':'7 – 12 Hari Kerja' }
+        },
+        {
+            id: 'jaket-windbreaker', category: 'apparel', categoryLabel: 'Apparel',
+            name: 'Jaket Windbreaker Korporat Custom', badge: 'MOQ 24 pcs', badgeColor: 'bg-orange-500',
+            rating: 4.8, reviews: 44, price: 145000, priceLabel: 'Harga Mulai',
+            image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=500&q=80',
+            shortDesc: 'Jaket windbreaker tahan angin & air ringan, bordir/DTF logo, cocok untuk seragam lapangan.',
+            longDesc: 'Jaket windbreaker ringan dengan lapisan tahan angin dan percikan air, dilengkapi resleting berkualitas dan kantong fungsional. Cocok sebagai seragam tim lapangan, jaket event outdoor, atau merchandise apresiasi karyawan berprestasi.',
+            colors: [
+                {name:'Navy', hex:'#1e3a8a'}, {name:'Hitam', hex:'#111827'}, {name:'Merah', hex:'#b91c1c'}, {name:'Abu-abu', hex:'#6b7280'}
+            ],
+            printMethods: ['Bordir Logo', 'DTF Print', 'Sablon Plastisol'],
+            specs: { 'Material':'Parasut / Taslan Anti Air Ringan', 'Ukuran':'S – 5XL', 'Fitur Tambahan':'Resleting depan & 2 kantong samping', 'Minimal Order':'24 pcs', 'Est. Pengerjaan':'10 – 14 Hari Kerja' }
+        },
+        {
+            id: 'topi-custom', category: 'apparel', categoryLabel: 'Apparel',
+            name: 'Topi Custom Korporat', badge: null, badgeColor: '',
+            rating: 4.6, reviews: 90, price: 40000, priceLabel: 'Harga Mulai',
+            image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=500&q=80',
+            shortDesc: 'Topi baseball cap dengan bordir logo timbul, adjustable strap, cocok untuk event outdoor.',
+            longDesc: 'Topi baseball cap dengan struktur 6 panel dan bordir logo timbul (puff embroidery) yang memberi kesan premium. Dilengkapi adjustable strap sehingga fleksibel untuk semua ukuran kepala, ideal untuk merchandise event outdoor atau seragam lapangan.',
+            colors: [
+                {name:'Hitam', hex:'#111827'}, {name:'Navy', hex:'#1e3a8a'}, {name:'Putih', hex:'#f9fafb'}, {name:'Krem', hex:'#e7dfc6'}
+            ],
+            printMethods: ['Bordir Timbul (Puff)', 'Bordir Flat', 'Sablon Logo'],
+            specs: { 'Material':'Cotton Twill 6 Panel', 'Fitur Tambahan':'Adjustable strap belakang', 'Metode Cetak Utama':'Bordir Timbul (Puff Embroidery)', 'Minimal Order':'24 pcs', 'Est. Pengerjaan':'6 – 9 Hari Kerja' }
+        },
+        {
+            id: 'tote-bag-kanvas', category: 'apparel', categoryLabel: 'Apparel',
+            name: 'Tote Bag Kanvas Custom', badge: 'Ramah Lingkungan', badgeColor: 'bg-emerald-600',
+            rating: 4.7, reviews: 110, price: 22000, priceLabel: 'Harga Mulai',
+            image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=500&q=80',
+            shortDesc: 'Tas kanvas tebal ramah lingkungan, sablon logo full color, cocok untuk goodie bag & seminar kit.',
+            longDesc: 'Tote bag berbahan kanvas tebal yang kuat dan dapat digunakan berulang kali, menjadikannya pilihan souvenir ramah lingkungan yang semakin diminati. Sablon logo full color memberikan tampilan yang menarik, cocok untuk goodie bag seminar, belanja, atau merchandise sehari-hari.',
+            colors: [
+                {name:'Natural / Krem', hex:'#e7dfc6'}, {name:'Hitam', hex:'#111827'}, {name:'Navy', hex:'#1e3a8a'}
+            ],
+            printMethods: ['Sablon Full Color', 'DTF Print', 'Bordir Logo'],
+            specs: { 'Material':'Kanvas Tebal 10oz', 'Ukuran':'35 x 40 x 10 cm', 'Fitur Tambahan':'Handle tali kanvas ganda', 'Minimal Order':'50 pcs', 'Est. Pengerjaan':'5 – 8 Hari Kerja' }
         }
+    ];
 
-        setIndicatorPosition(activeItem);
+    var WA_NUMBER = '6281234567890';
 
-        navItems.forEach(item => {
-            item.addEventListener('mouseenter', () => {
-                setIndicatorPosition(item);
-            });
+    // =====================================================================
+    // ===== RENDER PRODUCT GRID DARI DATA =====
+    // =====================================================================
+    function formatRupiah(num) {
+        return 'Rp ' + Number(num).toLocaleString('id-ID');
+    }
+
+    function buildProductCard(p) {
+        var badgeHtml = p.badge
+            ? '<div class="absolute top-3 left-3 z-10 ' + p.badgeColor + ' text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">' + p.badge + '</div>'
+            : '';
+        var priceLabel = p.priceLabel || 'Harga Mulai';
+
+        var card = document.createElement('div');
+        card.className = 'product-card card-animate bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col group relative';
+        card.dataset.category = p.category;
+        card.dataset.name = p.name;
+        card.dataset.price = p.price;
+        card.dataset.id = p.id;
+
+        card.innerHTML =
+            badgeHtml +
+            '<div class="relative overflow-hidden h-56 bg-gray-100">' +
+                '<img src="' + p.image + '" alt="' + p.name + ' custom logo perusahaan souvenir korporat" width="500" height="300" loading="lazy" ' +
+                     'class="w-full h-full object-cover group-hover:scale-105 transition duration-500">' +
+                '<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">' +
+                    '<button type="button" data-open-qv="' + p.id + '" class="bg-white text-gray-900 p-2.5 rounded-full hover:bg-blue-600 hover:text-white transition shadow-lg" title="Lihat Detail">' +
+                        '<i class="fa-solid fa-eye"></i>' +
+                    '</button>' +
+                '</div>' +
+            '</div>' +
+            '<div class="p-5 flex flex-col flex-grow justify-between">' +
+                '<div>' +
+                    '<div class="flex justify-between items-center text-xs text-gray-500 mb-1">' +
+                        '<span class="font-semibold text-blue-600 uppercase tracking-wider">' + p.categoryLabel + '</span>' +
+                        '<span><i class="fa-solid fa-star text-amber-400 mr-1"></i>' + p.rating.toFixed(1) + ' (' + p.reviews + '+)</span>' +
+                    '</div>' +
+                    '<h3 class="font-bold text-gray-900 text-lg group-hover:text-blue-600 transition">' + p.name + '</h3>' +
+                    '<p class="text-gray-500 text-xs mt-1.5 line-clamp-2">' + p.shortDesc + '</p>' +
+                '</div>' +
+                '<div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">' +
+                    '<div>' +
+                        '<span class="text-xs text-gray-400 block">' + priceLabel + '</span>' +
+                        '<span class="text-blue-900 font-extrabold text-base">' + formatRupiah(p.price) + '</span>' +
+                    '</div>' +
+                    '<button type="button" data-open-qv="' + p.id + '" class="bg-blue-600 text-white text-xs font-bold px-3.5 py-2 rounded-lg hover:bg-blue-700 active:scale-95 transition shadow-sm">' +
+                        'Detail & Pesan' +
+                    '</button>' +
+                '</div>' +
+            '</div>';
+
+        return card;
+    }
+
+    function renderProductGrid() {
+        var grid = document.getElementById('product-grid');
+        var frag = document.createDocumentFragment();
+        PRODUCTS.forEach(function(p) {
+            frag.appendChild(buildProductCard(p));
         });
+        grid.appendChild(frag);
 
-        navContainer.addEventListener('mouseleave', () => {
-            setIndicatorPosition(activeItem);
-        });
-
-        const scrollTopBtn = document.getElementById('scroll-top-btn');
-        const fabContainer = document.getElementById('fab-container');
-
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) {
-                scrollTopBtn.classList.remove('opacity-0', 'invisible', 'translate-y-4');
-                scrollTopBtn.classList.add('opacity-100', 'visible', 'translate-y-0');
-                fabContainer.classList.remove('flex-col-reverse', 'space-y-reverse');
-                fabContainer.classList.add('flex-col');
-            } else {
-                scrollTopBtn.classList.remove('opacity-100', 'visible', 'translate-y-0');
-                scrollTopBtn.classList.add('opacity-0', 'invisible', 'translate-y-4');
-                fabContainer.classList.remove('flex-col');
-                fabContainer.classList.add('flex-col-reverse', 'space-y-reverse');
+        // Delegate clicks on "Lihat Detail" / "Detail & Pesan" to open the modal
+        grid.addEventListener('click', function(e) {
+            var trigger = e.target.closest('[data-open-qv]');
+            if (trigger) {
+                openQuickView(trigger.getAttribute('data-open-qv'));
             }
         });
-        // Filter Kategori Produk
-        function filterProduct(category) {
-            const cards = document.querySelectorAll('[data-category]');
-            const buttons = document.querySelectorAll('.filter-btn');
-            buttons.forEach(btn => {
-                btn.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
-                btn.classList.add('bg-gray-100', 'text-gray-700');
+    }
+
+    // =====================================================================
+    // ===== QUICK VIEW MODAL =====
+    // =====================================================================
+    var qvModal   = null;
+    var qvPanel   = null;
+    var lastFocusedEl = null;
+
+    function findProduct(id) {
+        for (var i = 0; i < PRODUCTS.length; i++) {
+            if (PRODUCTS[i].id === id) return PRODUCTS[i];
+        }
+        return null;
+    }
+
+    function buildPricingTiers(basePrice) {
+        var tier2 = Math.round(basePrice * 0.9 / 500) * 500;
+        var tier3 = Math.round(basePrice * 0.78 / 500) * 500;
+        return [
+            { label: '50 – 100 pcs', price: basePrice, highlight: false },
+            { label: '101 – 500 pcs', price: tier2, highlight: true },
+            { label: '> 500 pcs', price: tier3, highlight: false }
+        ];
+    }
+
+    function openQuickView(id) {
+        var p = findProduct(id);
+        if (!p) return;
+
+        lastFocusedEl = document.activeElement;
+
+        // Breadcrumb-like category & title
+        document.getElementById('qv-category').textContent = 'Kategori: ' + p.categoryLabel;
+        document.getElementById('qv-title').textContent = p.name;
+        document.getElementById('qv-rating').textContent = p.rating.toFixed(1) + ' / 5.0 (' + p.reviews + ' Ulasan Korporasi)';
+        document.getElementById('qv-desc').textContent = p.longDesc;
+        document.getElementById('qv-spec-badge').textContent = p.badge ? p.badge : 'Spesifikasi Premium';
+
+        // Main image + thumbnails (gallery menggunakan foto utama produk)
+        var mainImg = document.getElementById('qv-main-img');
+        mainImg.src = p.image;
+        mainImg.alt = p.name + ' detail produk SouvenirKu';
+
+        var thumbsWrap = document.getElementById('qv-thumbs');
+        thumbsWrap.innerHTML = '';
+        for (var t = 0; t < 4; t++) {
+            var thumb = document.createElement('div');
+            thumb.className = 'thumb-item cursor-pointer rounded-xl overflow-hidden bg-gray-50 h-20' + (t === 0 ? ' active' : '');
+            thumb.innerHTML = '<img src="' + p.image + '" alt="' + p.name + ' tampilan ' + (t + 1) + '" width="150" height="80" class="w-full h-full object-cover">';
+            thumb.addEventListener('click', (function(el) {
+                return function() { switchThumb(el, p.image); };
+            })(thumb));
+            thumbsWrap.appendChild(thumb);
+        }
+
+        // Pricing tiers
+        var pricingWrap = document.getElementById('qv-pricing');
+        pricingWrap.innerHTML = '';
+        buildPricingTiers(p.price).forEach(function(tier) {
+            var cell = document.createElement('div');
+            if (tier.highlight) {
+                cell.className = 'bg-blue-50 p-2.5 rounded-lg border border-blue-300 relative';
+                cell.innerHTML =
+                    '<span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">Paling Hemat</span>' +
+                    '<span class="text-xs text-blue-900 font-semibold block">' + tier.label + '</span>' +
+                    '<span class="text-sm font-bold text-blue-900">' + formatRupiah(tier.price) + '</span>' +
+                    '<span class="text-xs text-blue-500 block">/pcs</span>';
+            } else {
+                cell.className = 'bg-white p-2.5 rounded-lg border border-gray-200';
+                cell.innerHTML =
+                    '<span class="text-xs text-gray-500 block">' + tier.label + '</span>' +
+                    '<span class="text-sm font-bold text-gray-800">' + formatRupiah(tier.price) + '</span>' +
+                    '<span class="text-xs text-gray-400 block">/pcs</span>';
+            }
+            pricingWrap.appendChild(cell);
+        });
+
+        // Colors
+        var colorsWrap = document.getElementById('qv-colors');
+        colorsWrap.innerHTML = '';
+        var colorLabel = document.getElementById('qv-color-label');
+        p.colors.forEach(function(c, idx) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.title = c.name;
+            btn.className = 'color-btn w-9 h-9 rounded-full border-2 border-transparent hover:scale-110 transition' + (idx === 0 ? ' active' : '');
+            btn.style.backgroundColor = c.hex;
+            btn.addEventListener('click', function() {
+                colorsWrap.querySelectorAll('.color-btn').forEach(function(b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                colorLabel.innerHTML = '<i class="fa-solid fa-palette mr-1"></i>Warna dipilih: <span class="font-semibold text-gray-700">' + c.name + '</span>';
             });
-            event.target.classList.remove('bg-gray-100', 'text-gray-700');
-            event.target.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
-            cards.forEach(card => {
-                if (category === 'semua' || card.dataset.category === category) {
+            colorsWrap.appendChild(btn);
+        });
+        if (p.colors.length) {
+            colorLabel.innerHTML = '<i class="fa-solid fa-palette mr-1"></i>Warna dipilih: <span class="font-semibold text-gray-700">' + p.colors[0].name + '</span>';
+        }
+
+        // Print methods
+        var printIcons = ['fa-laser-pointer', 'fa-print', 'fa-brush', 'fa-stamp', 'fa-file-image'];
+        var printWrap = document.getElementById('qv-print-methods');
+        printWrap.innerHTML = '';
+        printWrap.className = 'grid gap-2 ' + (p.printMethods.length >= 3 ? 'grid-cols-3' : 'grid-cols-' + p.printMethods.length);
+        p.printMethods.forEach(function(method, idx) {
+            var label = document.createElement('label');
+            label.className = 'print-btn border text-xs font-medium py-2 px-3 rounded-lg text-center cursor-pointer transition ' +
+                (idx === 0 ? 'active border-blue-600 bg-blue-50 text-blue-900 font-semibold' : 'border-gray-200 text-gray-700 hover:border-blue-300 hover:bg-blue-50');
+            label.innerHTML = '<i class="fa-solid ' + (printIcons[idx] || 'fa-stamp') + ' mr-1"></i>' + method;
+            label.addEventListener('click', function() {
+                printWrap.querySelectorAll('.print-btn').forEach(function(b) { b.classList.remove('active'); });
+                label.classList.add('active');
+            });
+            printWrap.appendChild(label);
+        });
+
+        // Specs table
+        var specsBody = document.getElementById('qv-specs');
+        specsBody.innerHTML = '';
+        var specKeys = Object.keys(p.specs);
+        specKeys.forEach(function(key, idx) {
+            var row = document.createElement('tr');
+            row.className = idx < specKeys.length - 1 ? 'border-b' + (idx % 2 === 0 ? ' bg-gray-50' : '') : (idx % 2 === 0 ? 'bg-gray-50' : '');
+            row.innerHTML = '<td class="py-2.5 px-3 font-semibold text-gray-700 w-2/5">' + key + '</td><td class="py-2.5 px-3">' + p.specs[key] + '</td>';
+            specsBody.appendChild(row);
+        });
+
+        // CTA buttons
+        var waText = 'Halo SouvenirKu, saya ingin minta penawaran dan mockup untuk *' + p.name + '* dari halaman katalog produk.';
+        document.getElementById('qv-wa-btn').href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waText);
+        document.getElementById('qv-form-btn').href = 'pesan.html' +
+            '?produk=' + encodeURIComponent(p.name) +
+            '&kategori=' + encodeURIComponent(p.categoryLabel) +
+            '&harga=' + encodeURIComponent(formatRupiah(p.price));
+
+        // Show modal
+        qvModal.classList.remove('modal-hidden');
+        document.body.classList.add('modal-open');
+        document.getElementById('quickview-close').focus();
+    }
+
+    function closeQuickView() {
+        qvModal.classList.add('modal-hidden');
+        document.body.classList.remove('modal-open');
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+            lastFocusedEl.focus();
+        }
+    }
+
+    function initQuickViewModal() {
+        qvModal = document.getElementById('quickview-modal');
+        qvPanel = document.getElementById('quickview-panel');
+
+        document.getElementById('quickview-close').addEventListener('click', closeQuickView);
+        document.getElementById('quickview-backdrop').addEventListener('click', closeQuickView);
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && !qvModal.classList.contains('modal-hidden')) {
+                closeQuickView();
+            }
+        });
+    }
+
+    // ===== THUMBNAIL GALLERY (dipakai juga di dalam modal) =====
+    function switchThumb(el, src) {
+        document.getElementById('qv-main-img').src = src;
+        document.querySelectorAll('#qv-thumbs .thumb-item').forEach(function(t) {
+            t.classList.remove('active');
+        });
+        el.classList.add('active');
+    }
+
+    // ===== ORDER PRODUCT → pesan.html dengan URL params (dipakai jika diperlukan di luar modal) =====
+    function orderProduct(name, category, price) {
+        var url = 'pesan.html' +
+            '?produk=' + encodeURIComponent(name) +
+            '&kategori=' + encodeURIComponent(category) +
+            '&harga=' + encodeURIComponent(price);
+        window.location.href = url;
+    }
+
+    // =====================================================================
+    // ===== HAMBURGER MENU =====
+    // =====================================================================
+    (function() {
+        var btn  = document.getElementById('menu-btn');
+        var menu = document.getElementById('mobile-menu');
+        var icon = document.getElementById('menu-icon');
+
+        btn.addEventListener('click', function() {
+            var isOpen = !menu.classList.contains('hidden');
+            menu.classList.toggle('hidden');
+            icon.className = isOpen ? 'fa-solid fa-bars' : 'fa-solid fa-xmark';
+        });
+        document.querySelectorAll('.mobile-link').forEach(function(link) {
+            link.addEventListener('click', function() {
+                menu.classList.add('hidden');
+                icon.className = 'fa-solid fa-bars';
+            });
+        });
+        document.addEventListener('click', function(e) {
+            if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.add('hidden');
+                icon.className = 'fa-solid fa-bars';
+            }
+        });
+    })();
+
+    // ===== NAV INDICATOR =====
+    (function() {
+        var navContainer = document.getElementById('desktop-menu');
+        var navItems     = navContainer.querySelectorAll('.nav-item');
+        var indicator    = document.getElementById('nav-indicator');
+        var activeItem   = Array.from(navItems).find(function(el) {
+            return el.classList.contains('font-bold') || el.classList.contains('text-blue-600');
+        }) || navItems[0];
+        function setPos(el) {
+            indicator.style.width = el.offsetWidth + 'px';
+            indicator.style.left  = el.offsetLeft  + 'px';
+        }
+        setPos(activeItem);
+        navItems.forEach(function(item) {
+            item.addEventListener('mouseenter', function() { setPos(item); });
+        });
+        navContainer.addEventListener('mouseleave', function() { setPos(activeItem); });
+    })();
+
+    // ===== SCROLL-TO-TOP =====
+    (function() {
+        var scrollBtn = document.getElementById('scroll-top-btn');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 350) {
+                scrollBtn.classList.remove('opacity-0', 'invisible', 'translate-y-4');
+                scrollBtn.classList.add('opacity-100', 'visible', 'translate-y-0');
+            } else {
+                scrollBtn.classList.remove('opacity-100', 'visible', 'translate-y-0');
+                scrollBtn.classList.add('opacity-0', 'invisible', 'translate-y-4');
+            }
+        }, { passive: true });
+    })();
+
+    // =====================================================================
+    // ===== PRODUCT FILTER & SEARCH =====
+    // =====================================================================
+    function initFilterAndSearch() {
+        var currentFilter  = 'semua';
+        var currentSearch  = '';
+        var filterButtons  = document.querySelectorAll('.filter-btn');
+        var searchInput    = document.getElementById('search-input');
+        var clearBtn       = document.getElementById('clear-search');
+        var countEl        = document.getElementById('product-count');
+        var emptyState     = document.getElementById('empty-state');
+        var grid           = document.getElementById('product-grid');
+
+        function applyFilter() {
+            var cards = grid.querySelectorAll('.product-card');
+            var visible = 0;
+            cards.forEach(function(card) {
+                var cat   = card.dataset.category || '';
+                var name  = (card.dataset.name || '').toLowerCase();
+                var matchCat  = (currentFilter === 'semua' || cat === currentFilter);
+                var matchName = (currentSearch === '' || name.indexOf(currentSearch) !== -1);
+
+                if (matchCat && matchName) {
                     card.style.display = '';
+                    card.classList.remove('card-animate');
+                    // Force reflow for animation
+                    void card.offsetWidth;
+                    card.classList.add('card-animate');
+                    visible++;
                 } else {
                     card.style.display = 'none';
                 }
             });
+
+            countEl.textContent = 'Menampilkan ' + visible + ' Produk';
+
+            if (visible === 0) {
+                emptyState.classList.remove('hidden');
+                grid.classList.add('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                grid.classList.remove('hidden');
+            }
         }
+
+        // Filter buttons
+        filterButtons.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                currentFilter = btn.dataset.filter;
+
+                filterButtons.forEach(function(b) {
+                    b.classList.remove('bg-blue-600', 'text-white', 'shadow-sm', 'active-filter');
+                    b.classList.add('bg-gray-100', 'text-gray-700');
+                });
+                btn.classList.remove('bg-gray-100', 'text-gray-700');
+                btn.classList.add('bg-blue-600', 'text-white', 'shadow-sm', 'active-filter');
+
+                applyFilter();
+            });
+        });
+
+        // Real-time search
+        searchInput.addEventListener('input', function() {
+            currentSearch = searchInput.value.toLowerCase().trim();
+            clearBtn.classList.toggle('hidden', currentSearch === '');
+            applyFilter();
+        });
+
+        clearBtn.addEventListener('click', function() {
+            searchInput.value = '';
+            currentSearch = '';
+            clearBtn.classList.add('hidden');
+            applyFilter();
+            searchInput.focus();
+        });
+
+        // Expose reset for the empty-state button
+        window.resetFilter = function() {
+            document.querySelector('[data-filter="semua"]').click();
+            searchInput.value = '';
+            currentSearch = '';
+            clearBtn.classList.add('hidden');
+        };
+
+        applyFilter();
+    }
+
+    // ===== SORT (client-side) =====
+    function initSort() {
+        document.getElementById('sort-select').addEventListener('change', function() {
+            var val  = this.value;
+            var grid = document.getElementById('product-grid');
+            var cards = Array.from(grid.querySelectorAll('.product-card'));
+
+            cards.sort(function(a, b) {
+                var pa = parseInt(a.dataset.price) || 0;
+                var pb = parseInt(b.dataset.price) || 0;
+                if (val === 'price-asc')  return pa - pb;
+                if (val === 'price-desc') return pb - pa;
+                return 0; // default: original order
+            });
+
+            cards.forEach(function(card) { grid.appendChild(card); });
+        });
+    }
+
+    // =====================================================================
+    // ===== INIT =====
+    // =====================================================================
+    document.addEventListener('DOMContentLoaded', function() {
+        renderProductGrid();
+        initQuickViewModal();
+        initFilterAndSearch();
+        initSort();
+    });
     </script>
 </body>
 </html>

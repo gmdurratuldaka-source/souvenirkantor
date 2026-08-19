@@ -3,169 +3,263 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kirimkan Pesan & Testimoni Klien - SouvenirKu</title>
-    <!-- Tailwind CSS CDN -->
+
+    <!-- ===== SEO On-Page Tags ===== -->
+    <title>Formulir Pemesanan Souvenir Kantor – SouvenirKu</title>
+    <meta name="description" content="Pesan souvenir kantor & merchandise korporat custom logo di SouvenirKu. Isi formulir konsultasi dan kirim langsung via WhatsApp. Gratis mock-up digital, respons cepat.">
+    <meta name="keywords" content="pesan souvenir kantor, order merchandise korporat, konsultasi souvenir, formulir pemesanan tumbler custom">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.souvenirku.id/pesan.html">
+
+    <!-- ===== Open Graph ===== -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.souvenirku.id/pesan.html">
+    <meta property="og:title" content="Formulir Pemesanan Souvenir Kantor – SouvenirKu">
+    <meta property="og:description" content="Isi formulir konsultasi dan kirim pesan langsung ke WhatsApp kami. Gratis mock-up digital, produk kustom logo, harga kompetitif.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="SouvenirKu">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Formulir Pemesanan Souvenir Kantor – SouvenirKu">
+    <meta name="twitter:description" content="Pesan merchandise korporat custom logo, gratis mock-up digital, kirim via WhatsApp.">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        html, body {
-            max-width: 100%;
-            overflow-x: hidden;
+        html, body { max-width: 100%; overflow-x: hidden; }
+
+        a, button, .nav-link, .nav-item, nav * {
+            -webkit-tap-highlight-color: transparent !important;
+            outline: none !important;
         }
-    
-    /* Fix tap highlight and focus flash */
-    a, button, .nav-link, .nav-item, nav * {
-        -webkit-tap-highlight-color: transparent !important;
-        outline: none !important;
-    }
-    a:focus, button:focus, .nav-link:focus, .nav-item:focus {
-        outline: none !important;
-        box-shadow: none !important;
-    }
-</style>
+        a:focus, button:focus { outline: none !important; box-shadow: none !important; }
+
+        /* WhatsApp FAB Pulse */
+        @keyframes wa-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+            60%       { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+        }
+        #wa-btn { animation: wa-pulse 2.2s ease-out infinite; }
+
+        /* Mobile menu */
+        #mobile-menu {
+            transition: max-height 0.3s ease, opacity 0.3s ease;
+            overflow: hidden;
+        }
+        #mobile-menu.hidden { max-height: 0; opacity: 0; }
+        #mobile-menu:not(.hidden) { max-height: 400px; opacity: 1; }
+
+        /* Product banner slide-in */
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        #product-banner { animation: slideDown 0.4s ease both; }
+
+        /* Card hover */
+        .testi-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .testi-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,0.08); }
+    </style>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans relative">
 
-    <!-- Navbar dengan Efek Mouse-Following -->
+    <!-- ===== NAVBAR ===== -->
     <nav class="bg-white shadow-md sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-20 items-center">
-                <div class="flex items-center space-x-2">
-                    <div class="bg-blue-600 text-white p-2 rounded-lg text-xl font-bold">
-                        <i class="fa-solid fa-briefcase"></i>
-                    </div>
+                <a href="index.html" class="flex items-center space-x-2">
+                    <div class="bg-blue-600 text-white p-2 rounded-lg text-xl font-bold"><i class="fa-solid fa-briefcase"></i></div>
                     <span class="text-2xl font-extrabold text-blue-900 tracking-tight">Souvenir<span class="text-blue-600">Ku</span></span>
-                </div>
-                <!-- Navbar Desktop dengan Nav Background Mengikuti Cursor -->
+                </a>
+
                 <div id="desktop-menu" class="hidden md:flex items-center space-x-2 font-medium relative p-1.5 bg-gray-100 rounded-xl">
                     <div id="nav-indicator" class="absolute top-1.5 bottom-1.5 bg-white rounded-lg shadow-sm transition-all duration-300 ease-out pointer-events-none"></div>
-
-                    <a href="index.html" class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Beranda</a>
+                    <a href="index.html"   class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Beranda</a>
                     <a href="tentang.html" class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Tentang</a>
-                    <a href="produk.html" class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Produk</a>
-                    <a href="blog.html" class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Blog</a>
-
-                    <a href="pesan.html" class="relative z-10 bg-blue-600 text-white px-5 py-2.5 rounded-lg hover:bg-blue-700 transition shadow-sm ml-2">Kirimkan Pesan</a>
+                    <a href="produk.html"  class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Produk</a>
+                    <a href="blog.html"    class="nav-item relative z-10 px-4 py-2 text-gray-600 hover:text-blue-600 transition">Blog</a>
+                    <a href="pesan.html"   class="relative z-10 bg-blue-600 text-white px-5 py-2.5 rounded-lg hover:bg-blue-700 transition shadow-sm ml-2">Kirimkan Pesan</a>
                 </div>
+
                 <div class="md:hidden flex items-center">
-                    <button id="menu-btn" class="text-gray-700 focus:outline-none text-2xl">
-                        <i class="fa-solid fa-bars"></i>
+                    <button id="menu-btn" aria-label="Toggle Menu" class="text-gray-700 text-2xl w-10 h-10 flex items-center justify-center rounded-lg hover:bg-gray-100 transition">
+                        <i id="menu-icon" class="fa-solid fa-bars"></i>
                     </button>
                 </div>
             </div>
         </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-4 pt-2 pb-4 space-y-2">
-            <a href="index.html" class="block py-2 text-gray-600">Beranda</a>
-            <a href="tentang.html" class="block py-2 text-gray-600">Tentang</a>
-            <a href="produk.html" class="block py-2 text-gray-600">Produk</a>
-            <a href="blog.html" class="block py-2 text-gray-600">Blog</a>
 
-            <a href="pesan.html" class="block py-2 text-blue-600 font-bold">Kirimkan Pesan</a>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-4 pt-2 pb-4 space-y-1">
+            <a href="index.html"   class="mobile-link flex items-center py-2.5 px-3 rounded-lg text-gray-700 hover:bg-gray-50 transition"><i class="fa-solid fa-house w-5 mr-2"></i>Beranda</a>
+            <a href="tentang.html" class="mobile-link flex items-center py-2.5 px-3 rounded-lg text-gray-700 hover:bg-gray-50 transition"><i class="fa-solid fa-circle-info w-5 mr-2"></i>Tentang</a>
+            <a href="produk.html"  class="mobile-link flex items-center py-2.5 px-3 rounded-lg text-gray-700 hover:bg-gray-50 transition"><i class="fa-solid fa-box w-5 mr-2"></i>Produk</a>
+            <a href="blog.html"    class="mobile-link flex items-center py-2.5 px-3 rounded-lg text-gray-700 hover:bg-gray-50 transition"><i class="fa-solid fa-newspaper w-5 mr-2"></i>Blog</a>
+            <a href="pesan.html"   class="mobile-link flex items-center py-2.5 px-3 rounded-lg bg-blue-600 text-white font-bold mt-1 hover:bg-blue-700 transition"><i class="fa-brands fa-whatsapp w-5 mr-2"></i>Kirimkan Pesan</a>
         </div>
     </nav>
 
-    <!-- Header Halaman Kirimkan Pesan -->
+    <!-- ===== PAGE HEADER ===== -->
     <header class="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-16 px-4 text-center">
         <div class="max-w-4xl mx-auto space-y-4">
-            <span class="bg-blue-800 text-blue-200 text-xs font-semibold px-3 py-1.5 rounded-full uppercase tracking-wider border border-blue-600">Suara & Pendapat Klien</span>
-            <h1 class="text-4xl font-extrabold tracking-tight">Kirimkan Pesan & Pendapat Anda</h1>
-            <p class="text-blue-100 text-lg">Sampaikan kesan, pesan, ulasan, atau pendapat mengenai layanan dan produk SouvenirKu. Pesan Anda akan langsung terhubung dan terkirim ke WhatsApp resmi kami.</p>
+            <span class="bg-blue-800 text-blue-200 text-xs font-semibold px-3 py-1.5 rounded-full uppercase tracking-wider border border-blue-600">Konsultasi & Pemesanan</span>
+            <h1 class="text-4xl font-extrabold tracking-tight">Kirimkan Pesan & Pesan Produk</h1>
+            <p class="text-blue-100 text-lg">Sampaikan kesan, pesan, ulasan, atau konsultasi kebutuhan merchandise Anda. Pesan otomatis terhubung ke WhatsApp resmi kami.</p>
         </div>
     </header>
 
-    <!-- Konten Utama: Form Kirim Pesan & Pendapat Langsung ke WhatsApp -->
-    <section class="py-20 bg-gray-50">
+    <!-- ===== FORM SECTION ===== -->
+    <section class="py-16 bg-gray-50">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- ===== PRODUCT BANNER (appears when coming from katalog) ===== -->
+            <div id="product-banner" class="hidden mb-8 bg-white border border-blue-200 rounded-2xl p-5 shadow-sm">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-12 h-12 min-w-[3rem] bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-xs text-blue-500 font-semibold uppercase tracking-wider mb-0.5">Produk yang Anda Pilih dari Katalog:</p>
+                        <p class="text-gray-900 font-bold text-lg" id="banner-product-name">—</p>
+                        <div class="flex flex-wrap gap-x-4 mt-1">
+                            <span class="text-xs text-gray-500"><i class="fa-solid fa-tag mr-1 text-blue-400"></i>Kategori: <span id="banner-kategori" class="font-medium text-gray-700">—</span></span>
+                            <span class="text-xs text-gray-500"><i class="fa-solid fa-circle-dollar-to-slot mr-1 text-emerald-500"></i>Harga Mulai: <span id="banner-harga" class="font-semibold text-emerald-700">—</span></span>
+                        </div>
+                    </div>
+                    <a href="produk.html" class="text-xs text-gray-400 hover:text-gray-600 transition whitespace-nowrap hidden sm:block">
+                        <i class="fa-solid fa-arrow-left mr-1"></i>Kembali
+                    </a>
+                </div>
+            </div>
+
+            <!-- ===== FORM CARD ===== -->
             <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden p-8 md:p-12">
                 <div class="text-center mb-10">
                     <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 shadow-sm">
                         <i class="fa-solid fa-paper-plane"></i>
                     </div>
-                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900">Formulir Kirimkan Pesan / Pendapat</h2>
-                    <p class="text-gray-600 text-sm mt-2">Isi data dan pendapat Anda di bawah ini, lalu klik tombol kirim untuk meneruskannya langsung via WhatsApp.</p>
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900">Formulir Kirimkan Pesan / Pemesanan</h2>
+                    <p class="text-gray-600 text-sm mt-2">Isi data di bawah ini, lalu klik tombol kirim untuk meneruskannya langsung via WhatsApp.</p>
                 </div>
 
-                <form id="whatsapp-form" onsubmit="sendToWhatsApp(event)" class="space-y-6">
+                <form id="whatsapp-form" onsubmit="sendToWhatsApp(event)" novalidate class="space-y-6">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-xs font-bold uppercase text-gray-700 mb-2">Nama Lengkap / Perwakilan *</label>
-                            <input type="text" id="sender-name" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
+                            <label for="sender-name" class="block text-xs font-bold uppercase text-gray-700 mb-2">Nama Lengkap / Perwakilan <span class="text-red-500">*</span></label>
+                            <input type="text" id="sender-name" name="nama" required
+                                   placeholder="Contoh: Budi Santoso"
+                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold uppercase text-gray-700 mb-2">Nama Instansi / Perusahaan *</label>
-                            <input type="text" id="sender-company" required placeholder="Contoh: PT Sejahtera Mandiri" class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
+                            <label for="sender-company" class="block text-xs font-bold uppercase text-gray-700 mb-2">Nama Instansi / Perusahaan <span class="text-red-500">*</span></label>
+                            <input type="text" id="sender-company" name="perusahaan" required
+                                   placeholder="Contoh: PT Sejahtera Mandiri"
+                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-xs font-bold uppercase text-gray-700 mb-2">Nomor WhatsApp / Kontak *</label>
-                            <input type="tel" id="sender-phone" required placeholder="Contoh: 081234567890" class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
+                            <label for="sender-phone" class="block text-xs font-bold uppercase text-gray-700 mb-2">Nomor WhatsApp / Kontak <span class="text-red-500">*</span></label>
+                            <input type="tel" id="sender-phone" name="telepon" required
+                                   placeholder="Contoh: 081234567890"
+                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold uppercase text-gray-700 mb-2">Kategori Pesan / Pendapat *</label>
-                            <select id="sender-category" class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
-                                <option value="Ulasan & Testimoni Layanan">Ulasan & Testimoni Layanan</option>
-                                <option value="Pendapat / Saran Pengembangan">Pendapat / Saran Pengembangan</option>
-                                <option value="Konsultasi & Penawaran Produk">Konsultasi & Penawaran Produk</option>
-                                <option value="Lainnya">Lainnya</option>
-                            </select>
+                            <label for="sender-qty" class="block text-xs font-bold uppercase text-gray-700 mb-2">Estimasi Jumlah Pesanan (pcs)</label>
+                            <input type="number" id="sender-qty" name="jumlah" min="1"
+                                   placeholder="Contoh: 100"
+                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold uppercase text-gray-700 mb-2">Isi Pesan / Pendapat / Testimoni Anda *</label>
-                        <textarea id="sender-message" required rows="5" placeholder="Tuliskan pendapat, kesan, testimoni, atau pesan Anda secara detail di sini..." class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition"></textarea>
+                        <label for="sender-category" class="block text-xs font-bold uppercase text-gray-700 mb-2">Kategori Pesan / Keperluan <span class="text-red-500">*</span></label>
+                        <select id="sender-category" name="kategori"
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
+                            <option value="Konsultasi & Penawaran Produk">Konsultasi & Penawaran Produk</option>
+                            <option value="Ulasan & Testimoni Layanan">Ulasan & Testimoni Layanan</option>
+                            <option value="Pendapat / Saran Pengembangan">Pendapat / Saran Pengembangan</option>
+                            <option value="Permintaan Sampel Fisik">Permintaan Sampel Fisik</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+
+                    <!-- Hidden field for product from URL -->
+                    <input type="hidden" id="selected-product" value="">
+
+                    <div>
+                        <label for="sender-message" class="block text-xs font-bold uppercase text-gray-700 mb-2">Isi Pesan / Detail Kebutuhan <span class="text-red-500">*</span></label>
+                        <textarea id="sender-message" name="pesan" required rows="5"
+                                  placeholder="Tuliskan detail kebutuhan, jenis produk, jumlah, timeline event, atau pesan Anda di sini..."
+                                  class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition resize-none"></textarea>
+                        <p class="text-xs text-gray-400 mt-1">Semakin detail informasi yang Anda berikan, semakin cepat kami dapat memberikan penawaran terbaik.</p>
+                    </div>
+
+                    <!-- Error message -->
+                    <div id="form-error" class="hidden bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 text-sm flex items-center gap-3">
+                        <i class="fa-solid fa-circle-exclamation text-lg"></i>
+                        <span id="form-error-text">Mohon lengkapi semua field yang wajib diisi.</span>
                     </div>
 
                     <div class="pt-2">
-                        <button type="submit" class="w-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold py-4 px-8 rounded-xl shadow-lg transition duration-300 flex items-center justify-center space-x-3 text-base">
+                        <button type="submit"
+                                class="w-full bg-[#25D366] hover:bg-[#20ba5a] active:scale-95 text-white font-bold py-4 px-8 rounded-xl shadow-lg transition duration-300 flex items-center justify-center space-x-3 text-base">
                             <i class="fa-brands fa-whatsapp text-2xl"></i>
                             <span>Kirimkan Pesan ke WhatsApp</span>
                         </button>
+                        <p class="text-center text-xs text-gray-400 mt-3">
+                            <i class="fa-solid fa-lock mr-1"></i>
+                            Data Anda aman dan hanya digunakan untuk kebutuhan konsultasi pemesanan.
+                        </p>
                     </div>
                 </form>
+            </div>
+
+            <!-- Contact Alternatives -->
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <a href="tel:+6281234567890" class="bg-white border border-gray-200 rounded-2xl p-5 flex items-center gap-4 hover:shadow-md hover:border-blue-200 transition group">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl group-hover:bg-blue-600 group-hover:text-white transition"><i class="fa-solid fa-phone"></i></div>
+                    <div><p class="text-xs text-gray-500 font-medium">Hubungi via Telepon</p><p class="text-sm font-bold text-gray-900">+62 812-3456-7890</p></div>
+                </a>
+                <a href="mailto:info@souvenirkantor.com" class="bg-white border border-gray-200 rounded-2xl p-5 flex items-center gap-4 hover:shadow-md hover:border-blue-200 transition group">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl group-hover:bg-blue-600 group-hover:text-white transition"><i class="fa-solid fa-envelope"></i></div>
+                    <div><p class="text-xs text-gray-500 font-medium">Kirim Email</p><p class="text-sm font-bold text-gray-900 truncate">info@souvenirkantor.com</p></div>
+                </a>
+                <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="bg-white border border-gray-200 rounded-2xl p-5 flex items-center gap-4 hover:shadow-md hover:border-green-200 transition group">
+                    <div class="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-xl group-hover:bg-[#25D366] group-hover:text-white transition"><i class="fa-brands fa-whatsapp"></i></div>
+                    <div><p class="text-xs text-gray-500 font-medium">Chat Langsung WA</p><p class="text-sm font-bold text-gray-900">Respons &lt; 10 Menit</p></div>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Testimoni / Pendapat Pengguna Lain yang Telah Dikirim -->
+    <!-- ===== TESTIMONI ===== -->
     <section class="py-16 bg-white border-t border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12">
                 <span class="text-blue-600 font-bold uppercase tracking-wider text-sm">Suara Klien</span>
                 <h2 class="text-3xl font-bold text-gray-900 mt-2">Pendapat & Testimoni Terbaru</h2>
-                <p class="text-gray-600 text-sm mt-2">Berikut adalah beberapa pesan dan ulasan nyata yang telah dikirimkan oleh mitra korporat kami.</p>
+                <p class="text-gray-600 text-sm mt-2">Berikut adalah beberapa ulasan nyata dari mitra korporat kami.</p>
             </div>
-
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm space-y-4">
-                    <div class="flex text-amber-400 text-sm">
-                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                    </div>
+                <div class="testi-card bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm space-y-4">
+                    <div class="flex text-amber-400 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                     <p class="text-gray-600 text-sm italic leading-relaxed">"Pelayanan SouvenirKu sangat luar biasa. Pesanan tumbler custom untuk 500 karyawan selesai tepat waktu dengan hasil cetak grafir logo yang sangat tajam dan presisi."</p>
                     <div>
                         <h4 class="font-bold text-gray-900">Dimas Anggara</h4>
                         <p class="text-xs text-gray-500">HR Director, PT Mitra Solusi Utama</p>
                     </div>
                 </div>
-
-                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm space-y-4">
-                    <div class="flex text-amber-400 text-sm">
-                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                    </div>
-                    <p class="text-gray-600 text-sm italic leading-relaxed">"Sangat terbantu dengan fitur digital mock-up gratisnya. Kami bisa melihat preview sebelum produksi massal. Pendapat saya, SouvenirKu adalah vendor terbaik saat ini!"</p>
+                <div class="testi-card bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm space-y-4">
+                    <div class="flex text-amber-400 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-gray-600 text-sm italic leading-relaxed">"Sangat terbantu dengan fitur digital mock-up gratisnya. Kami bisa melihat preview sebelum produksi massal. SouvenirKu adalah vendor terbaik saat ini!"</p>
                     <div>
                         <h4 class="font-bold text-gray-900">Dr. Melati Wijaya</h4>
                         <p class="text-xs text-gray-500">Ketua Panitia Seminar Nasional</p>
                     </div>
                 </div>
-
-                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm space-y-4">
-                    <div class="flex text-amber-400 text-sm">
-                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                    </div>
+                <div class="testi-card bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm space-y-4">
+                    <div class="flex text-amber-400 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                     <p class="text-gray-600 text-sm italic leading-relaxed">"Agenda kulit dan flashdisk kartu untuk korporat kami tiba dengan packaging yang sangat rapi dan aman. Terima kasih SouvenirKu atas pelayanannya yang profesional."</p>
                     <div>
                         <h4 class="font-bold text-gray-900">Fajar Nugroho</h4>
@@ -176,14 +270,12 @@
         </div>
     </section>
 
-    <!-- Footer Utama -->
+    <!-- ===== FOOTER ===== -->
     <footer class="bg-gray-900 text-gray-400 py-12 text-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
                 <div class="flex items-center space-x-2 mb-4">
-                    <div class="bg-blue-600 text-white p-1.5 rounded-lg text-lg font-bold">
-                        <i class="fa-solid fa-briefcase"></i>
-                    </div>
+                    <div class="bg-blue-600 text-white p-1.5 rounded-lg text-lg font-bold"><i class="fa-solid fa-briefcase"></i></div>
                     <span class="text-xl font-extrabold text-white">Souvenir<span class="text-blue-500">Ku</span></span>
                 </div>
                 <p>Pusat pembuatan souvenir kantor, merchandise perusahaan, dan seminar kit profesional terpercaya di Indonesia.</p>
@@ -191,18 +283,18 @@
             <div>
                 <h4 class="text-white font-bold mb-4">Tautan Cepat</h4>
                 <ul class="space-y-2">
-                    <li><a href="index.html" class="hover:text-white transition">Beranda</a></li>
+                    <li><a href="index.html"   class="hover:text-white transition">Beranda</a></li>
                     <li><a href="tentang.html" class="hover:text-white transition">Tentang Kami</a></li>
-                    <li><a href="produk.html" class="hover:text-white transition">Produk</a></li>
-                    <li><a href="blog.html" class="hover:text-white transition">Blog</a></li>
-                    <li><a href="pesan.html" class="hover:text-white transition">Kirimkan Pesan</a></li>
+                    <li><a href="produk.html"  class="hover:text-white transition">Produk</a></li>
+                    <li><a href="blog.html"    class="hover:text-white transition">Blog</a></li>
+                    <li><a href="pesan.html"   class="hover:text-white transition">Kirimkan Pesan</a></li>
                 </ul>
             </div>
             <div>
                 <h4 class="text-white font-bold mb-4">Hubungi Kami</h4>
-                <p class="mb-2"><i class="fa-solid fa-location-dot mr-2"></i> Jl. Sudirman No. 45, Jakarta Selatan</p>
-                <p class="mb-2"><i class="fa-solid fa-phone mr-2"></i> +62 812-3456-7890</p>
-                <p><i class="fa-solid fa-envelope mr-2"></i> info@souvenirkantor.com</p>
+                <p class="mb-2"><i class="fa-solid fa-location-dot mr-2 text-blue-400"></i>Jl. Sudirman No. 45, Jakarta Selatan</p>
+                <p class="mb-2"><i class="fa-solid fa-phone mr-2 text-blue-400"></i>+62 812-3456-7890</p>
+                <p><i class="fa-solid fa-envelope mr-2 text-blue-400"></i>info@souvenirkantor.com</p>
             </div>
         </div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-gray-800 mt-8 pt-8 text-center text-xs">
@@ -210,85 +302,158 @@
         </div>
     </footer>
 
-    <!-- Floating Action Buttons -->
-    <div id="fab-container" class="fixed bottom-6 right-6 z-50 flex flex-col-reverse items-center space-y-3 space-y-reverse transition-all duration-300">
-        <a id="wa-btn" href="https://wa.me/6281234567890?text=Halo%20SouvenirKu,%20saya%20tertarik%20untuk%20memesan%20souvenir." target="_blank" class="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-110 transition duration-300" title="Hubungi WhatsApp">
-            <i class="fa-brands fa-whatsapp"></i>
-        </a>
-        <button id="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-12 h-12 bg-[#529E85] text-white rounded-full flex items-center justify-center text-xl shadow-lg hover:scale-110 transition-all duration-300 opacity-0 invisible translate-y-4" title="Kembali ke Atas">
+    <!-- ===== FAB ===== -->
+    <div id="fab-container" class="fixed bottom-6 right-4 sm:right-6 z-50 flex flex-col items-end gap-3">
+        <button id="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+                title="Kembali ke Atas"
+                class="w-11 h-11 bg-gray-700 text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all duration-300 opacity-0 invisible translate-y-4">
             <i class="fa-solid fa-arrow-up"></i>
         </button>
+        <a id="wa-btn"
+           href="https://wa.me/6281234567890?text=Halo%20SouvenirKu%2C%20saya%20tertarik%20untuk%20memesan%20souvenir%20kantor.%20Boleh%20minta%20informasi%20lebih%20lanjut%3F"
+           target="_blank" rel="noopener" title="Chat WhatsApp"
+           class="flex items-center gap-2 bg-[#25D366] text-white pl-4 pr-5 h-14 rounded-full shadow-xl hover:scale-105 active:scale-95 transition duration-300">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+            <span class="hidden sm:inline text-sm font-bold">Chat WA</span>
+        </a>
     </div>
 
     <script>
-        const btn = document.getElementById('menu-btn');
-        const menu = document.getElementById('mobile-menu');
-        btn.addEventListener('click', () => {
+    // ===== HAMBURGER MENU =====
+    (function() {
+        var btn  = document.getElementById('menu-btn');
+        var menu = document.getElementById('mobile-menu');
+        var icon = document.getElementById('menu-icon');
+        btn.addEventListener('click', function() {
+            var isOpen = !menu.classList.contains('hidden');
             menu.classList.toggle('hidden');
+            icon.className = isOpen ? 'fa-solid fa-bars' : 'fa-solid fa-xmark';
         });
-
-        const navContainer = document.getElementById('desktop-menu');
-        const navItems = navContainer.querySelectorAll('.nav-item');
-        const indicator = document.getElementById('nav-indicator');
-
-        let activeItem = Array.from(navItems).find(item => item.classList.contains('font-semibold') || item.classList.contains('text-blue-600')) || navItems[0];
-
-        function setIndicatorPosition(el) {
-            indicator.style.width = `${el.offsetWidth}px`;
-            indicator.style.left = `${el.offsetLeft}px`;
-        }
-
-        setIndicatorPosition(activeItem);
-
-        navItems.forEach(item => {
-            item.addEventListener('mouseenter', () => {
-                setIndicatorPosition(item);
+        document.querySelectorAll('.mobile-link').forEach(function(link) {
+            link.addEventListener('click', function() {
+                menu.classList.add('hidden');
+                icon.className = 'fa-solid fa-bars';
             });
         });
-
-        navContainer.addEventListener('mouseleave', () => {
-            setIndicatorPosition(activeItem);
-        });
-
-        const scrollTopBtn = document.getElementById('scroll-top-btn');
-        const fabContainer = document.getElementById('fab-container');
-
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) {
-                scrollTopBtn.classList.remove('opacity-0', 'invisible', 'translate-y-4');
-                scrollTopBtn.classList.add('opacity-100', 'visible', 'translate-y-0');
-                fabContainer.classList.remove('flex-col-reverse', 'space-y-reverse');
-                fabContainer.classList.add('flex-col');
-            } else {
-                scrollTopBtn.classList.remove('opacity-100', 'visible', 'translate-y-0');
-                scrollTopBtn.classList.add('opacity-0', 'invisible', 'translate-y-4');
-                fabContainer.classList.remove('flex-col');
-                fabContainer.classList.add('flex-col-reverse', 'space-y-reverse');
+        document.addEventListener('click', function(e) {
+            if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.add('hidden');
+                icon.className = 'fa-solid fa-bars';
             }
         });
+    })();
 
-        // Fungsi untuk mengirim pesan dan pendapat langsung ke nomor WhatsApp
-        function sendToWhatsApp(event) {
-            event.preventDefault();
-            
-            const name = document.getElementById('sender-name').value;
-            const company = document.getElementById('sender-company').value;
-            const phone = document.getElementById('sender-phone').value;
-            const category = document.getElementById('sender-category').value;
-            const message = document.getElementById('sender-message').value;
-
-            const waNumber = "6281234567890"; // Nomor WhatsApp tujuan
-            
-            const text = `Halo SouvenirKu, saya ingin mengirimkan pesan/pendapat:%0A%0A` +
-                         `*Kategori:* ${encodeURIComponent(category)}%0A` +
-                         `*Nama:* ${encodeURIComponent(name)}%0A` +
-                         `*Instansi/Perusahaan:* ${encodeURIComponent(company)}%0A` +
-                         `*No. Kontak:* ${encodeURIComponent(phone)}%0A%0A` +
-                         `*Isi Pesan / Pendapat:*%0A${encodeURIComponent(message)}`;
-
-            const waURL = `https://wa.me/${waNumber}?text=${text}`;
-            window.open(waURL, '_blank');
+    // ===== NAV INDICATOR =====
+    (function() {
+        var navContainer = document.getElementById('desktop-menu');
+        var navItems     = navContainer.querySelectorAll('.nav-item');
+        var indicator    = document.getElementById('nav-indicator');
+        var activeItem   = navItems[0];
+        function setPos(el) {
+            indicator.style.width = el.offsetWidth + 'px';
+            indicator.style.left  = el.offsetLeft  + 'px';
         }
+        setPos(activeItem);
+        navItems.forEach(function(item) {
+            item.addEventListener('mouseenter', function() { setPos(item); });
+        });
+        navContainer.addEventListener('mouseleave', function() { setPos(activeItem); });
+    })();
+
+    // ===== SCROLL-TO-TOP =====
+    (function() {
+        var scrollBtn = document.getElementById('scroll-top-btn');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 350) {
+                scrollBtn.classList.remove('opacity-0', 'invisible', 'translate-y-4');
+                scrollBtn.classList.add('opacity-100', 'visible', 'translate-y-0');
+            } else {
+                scrollBtn.classList.remove('opacity-100', 'visible', 'translate-y-0');
+                scrollBtn.classList.add('opacity-0', 'invisible', 'translate-y-4');
+            }
+        }, { passive: true });
+    })();
+
+    // ===== READ URL PARAMS & PRE-FILL FORM =====
+    (function() {
+        var params   = new URLSearchParams(window.location.search);
+        var produk   = params.get('produk')   || '';
+        var kategori = params.get('kategori') || '';
+        var harga    = params.get('harga')    || '';
+
+        if (produk) {
+            // Show banner
+            var banner = document.getElementById('product-banner');
+            banner.classList.remove('hidden');
+            document.getElementById('banner-product-name').textContent = produk;
+            document.getElementById('banner-kategori').textContent     = kategori || '—';
+            document.getElementById('banner-harga').textContent        = harga    || '—';
+
+            // Store in hidden field
+            document.getElementById('selected-product').value = produk;
+
+            // Pre-fill category dropdown
+            document.getElementById('sender-category').value = 'Konsultasi & Penawaran Produk';
+
+            // Pre-fill textarea
+            var tpl = 'Halo SouvenirKu,\n\n';
+            tpl += 'Saya tertarik untuk memesan produk berikut:\n';
+            tpl += '📦 Produk   : ' + produk + '\n';
+            if (kategori) tpl += '🏷️ Kategori  : ' + kategori + '\n';
+            if (harga)    tpl += '💰 Harga Mulai: ' + harga + '\n';
+            tpl += '\n[Silakan tambahkan detail kebutuhan Anda di sini, misalnya: jumlah pesanan, desain logo, deadline, dll.]';
+            document.getElementById('sender-message').value = tpl;
+        }
+    })();
+
+    // ===== SEND TO WHATSAPP (fixed encoding) =====
+    function sendToWhatsApp(event) {
+        event.preventDefault();
+
+        var name     = document.getElementById('sender-name').value.trim();
+        var company  = document.getElementById('sender-company').value.trim();
+        var phone    = document.getElementById('sender-phone').value.trim();
+        var qty      = document.getElementById('sender-qty').value.trim();
+        var category = document.getElementById('sender-category').value;
+        var message  = document.getElementById('sender-message').value.trim();
+        var product  = document.getElementById('selected-product').value.trim();
+        var errorEl  = document.getElementById('form-error');
+        var errorMsg = document.getElementById('form-error-text');
+
+        // Validation
+        if (!name || !company || !phone || !message) {
+            errorEl.classList.remove('hidden');
+            errorMsg.textContent = 'Mohon lengkapi semua field yang wajib diisi (nama, perusahaan, telepon, dan isi pesan).';
+            errorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+
+        errorEl.classList.add('hidden');
+
+        // Build WhatsApp message text
+        var waNumber = '6281234567890';
+
+        var lines = [];
+        lines.push('Halo SouvenirKu! 👋');
+        lines.push('');
+        lines.push('Saya ingin mengirimkan pesan/konsultasi:');
+        lines.push('━━━━━━━━━━━━━━━━━━━━');
+        lines.push('📌 *Kategori*: ' + category);
+        lines.push('👤 *Nama*: ' + name);
+        lines.push('🏢 *Instansi*: ' + company);
+        lines.push('📱 *No. Kontak*: ' + phone);
+        if (qty) lines.push('📦 *Est. Qty*: ' + qty + ' pcs');
+        if (product) lines.push('🛍️ *Produk Diminati*: ' + product);
+        lines.push('━━━━━━━━━━━━━━━━━━━━');
+        lines.push('💬 *Pesan*:');
+        lines.push(message);
+        lines.push('');
+        lines.push('_Pesan dikirim dari website SouvenirKu_');
+
+        var fullText = lines.join('\n');
+        var waURL    = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(fullText);
+        window.open(waURL, '_blank');
+    }
     </script>
 </body>
 </html>
